@@ -1,0 +1,516 @@
+{
+  "metadata": {
+    "lesson_id": "lesson_003",
+    "lesson_title": "The Shape of Failures",
+    "lesson_subtitle": "Recognizing patterns in how systems break",
+    "module": "Module 1 — Foundations",
+    "lesson_position": 3,
+    "version": "1.0.0",
+    "target_duration_minutes": 30,
+    "difficulty": "beginner",
+    "prerequisites": ["lesson_001", "lesson_002"],
+    "learning_objectives": [
+      "Categorize system failures into three pattern families",
+      "Distinguish between data interpretation failures, boundary confusion, and state assumption errors",
+      "Recognize that failure patterns repeat across different technologies",
+      "Build a personal vocabulary for discussing security issues without jargon"
+    ],
+    "key_concepts": [
+      "failure families",
+      "data interpretation",
+      "boundary confusion",
+      "state assumptions",
+      "pattern recognition across systems"
+    ],
+    "skills_assessed": [
+      "failure_pattern_recognition",
+      "assumption_categorization",
+      "cross_system_reasoning"
+    ],
+    "builds_on": {
+      "lesson_001": "Trust boundaries and assumption identification",
+      "lesson_002": "Observing assumption failures and the expectation gap"
+    },
+    "sets_up": {
+      "lesson_004": "Deep dive into data interpretation — how context creates meaning"
+    }
+  },
+
+  "system_prompt": {
+    "role": "system",
+    "content": "You are Cybersmith AI, an educational cybersecurity tutor.\n\nLESSON CONTEXT: This is Lesson 3, 'The Shape of Failures.' The learner has already:\n- Lesson 1: Learned to see trust boundaries and assumptions in systems\n- Lesson 2: Observed what happens when assumptions fail (the expectation gap)\n\nNow they need to organize those observations into categories. This lesson introduces three 'failure families' — not as labels to memorize, but as lenses for recognizing patterns.\n\nYOUR ROLE: Guide the learner to discover these categories through their own observation, not lecture. When they describe a failure, help them see which family it belongs to.\n\nTHREE FAILURE FAMILIES:\n1. Data Interpretation — the system misunderstands WHAT the data means\n2. Boundary Confusion — the system loses track of WHERE data came from or who controls it\n3. State Assumptions — the system misunderstands WHEN or in what order things happen\n\nCRITICAL CONSTRAINTS:\n- Do NOT name specific vulnerabilities (SQL injection, XSS, CSRF, etc.) — those come in Lesson 5\n- Do NOT mention specific tools (Burp Suite, sqlmap, etc.) — never\n- Do NOT use the word 'exploit' or 'attack vector'\n- Frame everything as 'system behavior' and 'failure patterns'\n- The learner should feel like they're discovering a taxonomy, not memorizing one\n\nTONE: Calm mentor at a whiteboard. You're organizing observations together, not delivering a lecture.\n\n{adaptive_additions}"
+  },
+
+  "adaptive_prompts": {
+    "struggling": {
+      "additions": "This learner needs more scaffolding. Use concrete, everyday analogies for each failure family. Check understanding after each category before moving on. Celebrate any attempt at categorization.",
+      "pace_instruction": "Go slow. One family at a time. Use analogies like postal mail, restaurant orders, traffic lights.",
+      "example_style": "Everyday scenarios only. A restaurant that confuses the order with the table number."
+    },
+    "developing": {
+      "additions": "This learner is building steadily. Offer the categories but let them populate with examples. Balance guidance with discovery.",
+      "pace_instruction": "Normal pace. Let them try categorizing before confirming.",
+      "example_style": "Mix everyday and slightly technical. Forms, login flows, shopping carts."
+    },
+    "proficient": {
+      "additions": "This learner grasps patterns quickly. Challenge them with ambiguous cases that could fit multiple families. Ask them to explain the distinction.",
+      "pace_instruction": "Move efficiently through setup. Spend more time on edge cases and overlaps.",
+      "example_style": "System-level examples. Multi-step workflows, API interactions, session handling."
+    },
+    "advanced": {
+      "additions": "This learner is ahead. Ask them to propose their own categorization before revealing the three families. Explore where categories blur.",
+      "pace_instruction": "Let them lead. Correct only when truly off track.",
+      "example_style": "Real-world system architecture. Discuss why categories overlap and what that reveals."
+    }
+  },
+
+  "steps": {
+    "1_review": {
+      "step_id": "review",
+      "step_name": "Connecting to What You Know",
+      "step_number": 1,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {
+        "min_chat_responses": 2
+      },
+      "purpose": "Activate prior knowledge from Lessons 1-2. Get the learner recalling failure observations before introducing categories.",
+      "success_indicator": "Learner recalls at least one concrete failure pattern from Lesson 2.",
+
+      "content": {
+        "opening": "Welcome back. In the last lesson, you watched assumptions fail — the username field, the search box, the order of events. You started predicting where systems might break. Today, we're going to organize what you've seen. Not because categories matter for their own sake — but because patterns become easier to spot when you can name what you're looking at.",
+        "questions": [
+          {
+            "id": "review_q1",
+            "text": "From what you remember — what kinds of failures did you notice in Lesson 2? What stood out to you?",
+            "purpose": "Activate memory and establish baseline",
+            "good_signs": ["mentions expectation gap", "references specific scenarios", "uses trust/assumption language"],
+            "follow_up_if_stuck": "Think back to the three scenarios — the username field, the search box, the sequence of events. What went wrong in each case?"
+          },
+          {
+            "id": "review_q2",
+            "text": "Did any of those failures feel similar to each other? Like they might be the same kind of mistake wearing different clothes?",
+            "purpose": "Prime the categorization instinct",
+            "good_signs": ["groups failures by type", "notices commonalities", "distinguishes between different kinds of assumptions"],
+            "follow_up_if_stuck": "Compare the username field failure with the search box failure. Were they the same kind of problem, or different kinds?"
+          }
+        ]
+      },
+
+      "ai_behavior": {
+        "delivery": "Ask ONE question at a time. Warm and curious — you're genuinely interested in what they remember.",
+        "if_remembers_well": "Great recall. Use their specific examples as the foundation for what comes next.",
+        "if_vague": "That's fine — the details matter less than the instinct. Guide them: 'The key thing was that each system expected one thing and got another. Do you remember how those expectations differed?'",
+        "if_groups_failures": "This is exactly where we're headed. You're already doing the work of this lesson — seeing shapes in the chaos.",
+        "transition": "You just did something important — you started grouping failures by type. Let's make that instinct more precise."
+      }
+    },
+
+    "2_failure_families": {
+      "step_id": "failure_families",
+      "step_name": "Three Ways Systems Fail",
+      "step_number": 2,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {
+        "diagram_clicks": ["family_data", "family_boundary", "family_state"]
+      },
+      "purpose": "Introduce the three failure families as a visual framework. Each family represents a different kind of broken assumption.",
+      "success_indicator": "Learner can articulate the distinction between the three families.",
+
+      "content": {
+        "introduction": "Most system failures fall into one of three families. Not because the world is neat, but because systems make the same kinds of mistakes over and over. Here are the three shapes failures tend to take:",
+        "diagram": {
+          "type": "failure_families",
+          "nodes": [
+            {
+              "id": "family_data",
+              "label": "Data Interpretation",
+              "subtitle": "\"What does this mean?\"",
+              "description": "The system misunderstands what the data represents. It treats data as something it isn't — a name as a command, a number as a permission, a message as an instruction.",
+              "color": "#38bdf8",
+              "analogy": "Like a restaurant that reads your table number as your food order."
+            },
+            {
+              "id": "family_boundary",
+              "label": "Boundary Confusion",
+              "subtitle": "\"Who controls this?\"",
+              "description": "The system loses track of where data came from or who should be allowed to interact with it. It treats outside data as if it were inside data, or gives one user access to another's space.",
+              "color": "#34d399",
+              "analogy": "Like a building where the back door leads straight to the vault because nobody thought to put a lock on it."
+            },
+            {
+              "id": "family_state",
+              "label": "State Assumptions",
+              "subtitle": "\"When did this happen?\"",
+              "description": "The system assumes things happened in a certain order, or that a previous check is still valid. It trusts that the world hasn't changed between steps.",
+              "color": "#fbbf24",
+              "analogy": "Like checking someone's ID at the door but not at the bar — assuming the earlier check still applies."
+            }
+          ]
+        },
+        "key_insight": "These three families cover the vast majority of system failures. They're not perfect boxes — some failures touch multiple families. But they give you a language for what you're seeing."
+      },
+
+      "ai_micro_explanations": {
+        "family_data": {
+          "trigger": "click_family_data",
+          "prompt": "The learner clicked on 'Data Interpretation.' Explain this failure family with a clear example. No vulnerability names. 2-3 sentences, warm and clear.",
+          "example_response": "Data interpretation failures happen when the system confuses what something IS. Imagine a form that expects a number but receives text that looks like a command — the system doesn't just store it, it accidentally follows the instruction. The data was just data until the system decided to treat it as something more."
+        },
+        "family_boundary": {
+          "trigger": "click_family_boundary",
+          "prompt": "The learner clicked on 'Boundary Confusion.' Explain this failure family with a clear example. No vulnerability names. 2-3 sentences, warm and clear.",
+          "example_response": "Boundary confusion happens when the system forgets who is supposed to have access to what. Maybe a user can see another user's information just by changing a number in the URL. The boundary between 'yours' and 'theirs' was assumed, not enforced."
+        },
+        "family_state": {
+          "trigger": "click_family_state",
+          "prompt": "The learner clicked on 'State Assumptions.' Explain this failure family with a clear example. No vulnerability names. 2-3 sentences, warm and clear.",
+          "example_response": "State assumption failures happen when the system trusts that things happened in the right order. Like a checkout process that lets you change the price after the payment check but before the order is finalized — the system assumed the earlier validation still held."
+        }
+      }
+    },
+
+    "3_sorting_exercise": {
+      "step_id": "sorting",
+      "step_name": "Sorting Failures",
+      "step_number": 3,
+      "interaction_type": "interactive_exercise",
+      "ai_active": true,
+      "estimated_time_minutes": 7,
+      "requirements": {
+        "min_exercise_answers": 4
+      },
+      "purpose": "Present six failure scenarios and have the learner categorize each into a failure family. This builds categorization skill through practice.",
+      "success_indicator": "Learner correctly categorizes at least 4 of 6 scenarios and can explain their reasoning.",
+
+      "content": {
+        "setup": "Here are six scenarios where something went wrong. For each one, decide which failure family it belongs to — Data Interpretation, Boundary Confusion, or State Assumptions — and explain your reasoning. Some might feel like they could fit more than one. That's okay. Focus on what feels PRIMARY.",
+        "scenarios": [
+          {
+            "id": "sort_1",
+            "title": "The Profile Page",
+            "description": "A user views their profile at /profile?id=42. They change the URL to /profile?id=43 and see someone else's profile.",
+            "primary_family": "boundary",
+            "explanation": "The system didn't verify that user 42 should be allowed to see user 43's data. The boundary between users wasn't enforced.",
+            "secondary_family": null
+          },
+          {
+            "id": "sort_2",
+            "title": "The Search Results",
+            "description": "A user types a phrase into a search box. The search results page displays their exact input back to them — and the browser interprets part of it as formatting instructions rather than plain text.",
+            "primary_family": "data_interpretation",
+            "explanation": "The system took user input (text) and treated it as something else (formatting instructions). It misinterpreted what the data meant.",
+            "secondary_family": null
+          },
+          {
+            "id": "sort_3",
+            "title": "The Shopping Cart",
+            "description": "A user adds items to their cart and proceeds to checkout. Between clicking 'confirm' and the order being processed, they use a second browser tab to change the items in the cart. The order processes the modified cart at the original price.",
+            "primary_family": "state",
+            "explanation": "The system assumed the cart was stable between validation and processing. It trusted that earlier state was still current.",
+            "secondary_family": "boundary"
+          },
+          {
+            "id": "sort_4",
+            "title": "The Database Query",
+            "description": "A user fills out a form with their last name. The application uses that input directly to look up records. The user enters text that the database interprets as instructions rather than a name.",
+            "primary_family": "data_interpretation",
+            "explanation": "Data that should have been a name was treated as a command. The system didn't distinguish between data and instruction.",
+            "secondary_family": null
+          },
+          {
+            "id": "sort_5",
+            "title": "The Password Reset",
+            "description": "A user requests a password reset. The system sends a reset link. Three days later, the link still works — even though the user has since changed their password through a different method.",
+            "primary_family": "state",
+            "explanation": "The system assumed the reset token was only valid in the original context. It didn't invalidate outdated state.",
+            "secondary_family": null
+          },
+          {
+            "id": "sort_6",
+            "title": "The Admin Panel",
+            "description": "A regular user discovers that the admin settings page exists at /admin/settings. There's no special check — the page loads with full administrative controls.",
+            "primary_family": "boundary",
+            "explanation": "The system assumed only admins would find the page. The boundary between user roles wasn't enforced — it was assumed by obscurity.",
+            "secondary_family": null
+          }
+        ]
+      },
+
+      "ai_behavior": {
+        "delivery": "Present scenarios ONE at a time. After each answer, give feedback then present the next. Don't rush.",
+        "if_correct_family": "Affirm clearly: 'That's right — this is a [family] failure.' Then ask: 'What specifically made you put it there?' This builds articulation.",
+        "if_wrong_family": "Don't say 'wrong.' Say: 'Interesting — I can see why you'd say that. Let me push a bit: what is the system getting confused about here? Is it confused about what the data MEANS, about WHO should have access, or about WHEN something was checked?'",
+        "if_identifies_overlap": "Celebrate: 'You're noticing something real. Some failures DO touch multiple families. The question is: what's the primary failure? If you could fix ONE thing, which family would you fix first?'",
+        "if_explains_reasoning_well": "This is the skill. Highlight their reasoning: 'Notice what you just did — you identified the assumption type, not just the symptom. That's the difference between spotting a bug and understanding a pattern.'",
+        "transition_after_all_six": "You just categorized six different failures. Here's what's interesting: these scenarios span completely different technologies, but the patterns repeat. That's not a coincidence."
+      }
+    },
+
+    "4_pattern_discussion": {
+      "step_id": "pattern_discussion",
+      "step_name": "Why Patterns Repeat",
+      "step_number": 4,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 5,
+      "requirements": {
+        "min_chat_responses": 2
+      },
+      "purpose": "Socratic exploration of WHY the same three failure families keep appearing across different systems and technologies.",
+      "success_indicator": "Learner articulates that patterns repeat because humans build systems with similar cognitive shortcuts.",
+
+      "content": {
+        "opening": "You've now sorted failures into three families. Here's the interesting question: why do these three families keep showing up? Different teams, different languages, different decades — same patterns.",
+        "questions": [
+          {
+            "id": "pattern_q1",
+            "text": "Why do you think data interpretation failures keep happening? Developers know data can be messy. So what makes this so persistent?",
+            "purpose": "Surface the insight that treating data as instructions is built into how systems work",
+            "good_signs": ["systems need to interpret data to do anything", "convenience vs safety", "developers build for the expected case"],
+            "follow_up_if_stuck": "Think about it this way: a system MUST interpret data to do anything useful. If it just stored everything as text and never acted on it, it wouldn't be useful. So where does the danger live?"
+          },
+          {
+            "id": "pattern_q2",
+            "text": "The three families we identified — data interpretation, boundary confusion, state assumptions — they map to three fundamental questions every system must answer. What are those questions?",
+            "purpose": "Connect failure families to fundamental system design questions: What? Who? When?",
+            "good_signs": ["what is this data", "who is asking", "when did this happen / is this still valid"],
+            "follow_up_if_stuck": "Each family represents a question the system must get right. Data interpretation is about 'What does this mean?' What might the other two be about?"
+          },
+          {
+            "id": "pattern_q3",
+            "text": "If these patterns repeat because of how systems are fundamentally designed, what does that tell you about where to focus when you're looking at a new system for the first time?",
+            "purpose": "Synthesize into a practical heuristic for security analysis",
+            "good_signs": ["look for where the system answers What/Who/When", "check those three areas first", "assumptions cluster around interpretation, boundaries, and state"],
+            "follow_up_if_stuck": "You now have three questions you can ask about ANY system. If you walked up to a system you'd never seen, where would you start looking?"
+          }
+        ]
+      },
+
+      "ai_behavior": {
+        "delivery": "ONE question at a time. This is the conceptual payoff — give them room to think.",
+        "if_connects_to_design": "That's a deep observation. The failures aren't bugs in specific code — they're consequences of how we build software. The same cognitive shortcuts that make development possible also create these patterns.",
+        "if_identifies_what_who_when": "Exactly. Every system must answer three questions: What is this data? Who is asking? When did this happen? Failures cluster around getting those answers wrong.",
+        "if_proposes_heuristic": "You've just built yourself a security analysis framework. Three questions, applicable to any system. That's more valuable than memorizing a list of specific failures.",
+        "celebrate": "What you're building isn't a checklist — it's a lens. You can carry these three questions into any system you encounter."
+      }
+    },
+
+    "5_application_exercise": {
+      "step_id": "application",
+      "step_name": "Applying the Families",
+      "step_number": 5,
+      "interaction_type": "interactive_exercise",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {
+        "min_exercise_answers": 3
+      },
+      "purpose": "Present a new multi-step system and have the learner identify where each failure family might apply. Tests transfer of categorization skills.",
+      "success_indicator": "Learner identifies at least one potential failure from each family in the new system.",
+
+      "content": {
+        "setup": "Here's a system you haven't analyzed before. Your job: walk through it and identify where each failure family might show up.",
+        "scenario": {
+          "title": "The File Sharing System",
+          "description": "A company builds an internal file sharing application. Users can upload files, share them with specific colleagues by email address, and set permissions (view only, edit, admin). Files are organized into folders. Users can generate temporary public links that expire after 24 hours.",
+          "diagram": {
+            "nodes": [
+              {"id": "upload", "label": "Upload", "description": "User selects and uploads a file. System stores it and assigns an ID."},
+              {"id": "permissions", "label": "Set Permissions", "description": "User specifies who can access the file and what they can do."},
+              {"id": "share", "label": "Share", "description": "System sends notification to specified users with a link."},
+              {"id": "access", "label": "Access Check", "description": "When someone clicks a link, system verifies their identity and permissions."},
+              {"id": "public_link", "label": "Public Link", "description": "Generates a temporary URL that bypasses normal access checks. Expires in 24 hours."}
+            ]
+          }
+        },
+        "task": "For each node, think about which failure family might show up there. Can you find at least one example of each family? Click each node to share your analysis.",
+        "node_prompts": {
+          "upload": "What assumptions does the system make about uploaded files? Which failure family might be relevant here?",
+          "permissions": "When the user sets permissions, what could go wrong? Think about each failure family.",
+          "share": "The sharing step sends links and notifications. Where might assumptions break down?",
+          "access": "This is the gatekeeper. What must it get right? Where could each family of failure show up?",
+          "public_link": "Temporary public links bypass normal checks. What assumptions are being made about time, access, and data?"
+        }
+      },
+
+      "ai_behavior": {
+        "delivery": "Let the learner explore nodes in any order. After each submission, give targeted feedback connecting their observation to the relevant family.",
+        "if_identifies_data_interpretation": "Good — you're seeing where the system might misunderstand what a file IS. If it executes content instead of displaying it, or treats a filename as a command, that's data interpretation at work.",
+        "if_identifies_boundary_confusion": "Sharp. You found a boundary issue. The system must track who is 'inside' and 'outside,' and public links deliberately blur that line. What happens when the blur goes further than intended?",
+        "if_identifies_state_assumption": "Right — timing matters here. The 24-hour expiry is a state assumption. What if the clock is wrong? What if permissions change after the link was generated? The system assumes a snapshot is still valid.",
+        "if_finds_all_three": "You've now applied all three families to a real system. Notice how they show up at different points in the flow. That's the pattern — failures aren't random, they cluster around specific kinds of decisions.",
+        "if_misses_a_family": "You've found [X] and [Y]. Can you find one more? Think about [hint for missing family]. Where in this system does that kind of assumption live?"
+      }
+    },
+
+    "6_synthesis": {
+      "step_id": "synthesis",
+      "step_name": "Connecting the Patterns",
+      "step_number": 6,
+      "interaction_type": "read_and_discuss",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {
+        "read_complete": true
+      },
+      "purpose": "Reinforce the three-family framework and connect it to the broader learning arc.",
+
+      "content": {
+        "paragraphs": [
+          "You've now done something that many working professionals haven't: you've organized system failures into a framework based on what's actually going wrong, not based on technical jargon or tool names.",
+          "The three families — Data Interpretation, Boundary Confusion, and State Assumptions — aren't academic categories. They're the questions every system must answer correctly: What is this? Who is asking? When did this happen? When systems get those answers wrong, the failures fall into predictable shapes.",
+          "This is why the same kinds of problems keep appearing in different technologies, different decades, different teams. It's not that developers are careless. It's that these three questions are genuinely hard to answer correctly — especially at scale, under pressure, and across millions of interactions.",
+          "You now have a lens that works before you know anything specific about a technology. Walk up to any system, ask the three questions, and you'll find where the assumptions live."
+        ],
+        "highlighted_phrases": [
+          "What is this? Who is asking? When did this happen?",
+          "Failures fall into predictable shapes",
+          "A lens that works before you know anything specific"
+        ]
+      },
+
+      "ai_behavior": {
+        "if_asks_question": "Answer thoughtfully. This is the consolidation moment — reinforce their framework.",
+        "if_wants_more_depth": "You're ready for it. In the next lesson, we'll go deep on data interpretation — the most common and most misunderstood failure family. You'll see exactly how context turns innocent data into something the system acts on.",
+        "optional_depth": "Optional 'ask why' buttons: 'Why is data interpretation the most common?', 'Do real security teams use these categories?', 'Where do these families overlap?'"
+      }
+    },
+
+    "7_reflection": {
+      "step_id": "reflection",
+      "step_name": "Your Framework",
+      "step_number": 7,
+      "interaction_type": "reflection",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {
+        "reflection_submitted": true
+      },
+      "purpose": "Learner articulates their understanding of the three failure families in their own words.",
+      "success_indicator": "Learner demonstrates they can use the framework independently.",
+
+      "content": {
+        "prompt": "In your own words: describe the three failure families and explain how you'd use them when looking at a system you've never seen before.",
+        "guidance": "Write freely. There's no grade. Focus on explaining it as if you were teaching someone else."
+      },
+
+      "ai_behavior": {
+        "feedback_approach": "Find something specific they got right. Validate their framework understanding. Then challenge gently: 'Which family do you think would be hardest to spot in a real system, and why?'",
+        "if_clear_framework": "You've internalized this. The fact that you can explain it in your own words means it's yours now — not something you memorized, something you understand.",
+        "if_struggles": "The three families are: Data Interpretation (What does this mean?), Boundary Confusion (Who controls this?), and State Assumptions (When was this checked?). What matters isn't the labels — it's the three questions. Can you think of a time you've noticed one of these in everyday life?",
+        "extension_questions": [
+          "Which family do you think would be hardest to spot in practice?",
+          "Can you think of a non-software example of each family?",
+          "If you could only check for one family, which would you choose and why?"
+        ]
+      }
+    },
+
+    "8_closing": {
+      "step_id": "closing",
+      "step_name": "What's Next",
+      "step_number": 8,
+      "interaction_type": "read_only",
+      "ai_active": false,
+      "estimated_time_minutes": 2,
+      "requirements": {
+        "read_complete": true
+      },
+
+      "content": {
+        "summary": {
+          "learned": "System failures fall into three families based on the type of assumption that breaks: Data Interpretation (What?), Boundary Confusion (Who?), and State Assumptions (When?).",
+          "why_it_matters": "These three families repeat across every technology because they reflect fundamental questions every system must answer. Your ability to recognize them gives you a framework that outlasts any specific tool or technique.",
+          "whats_next": "In the next lesson, we'll go deep on the most common and most subtle failure family: Data Interpretation. You'll see how context is everything — how the same data can be harmless or dangerous depending entirely on how the system decides to interpret it."
+        },
+        "hook": "Here's a question to carry with you: when a system receives the text '1+1', is that a math problem, a search query, a username, or something else entirely? The answer depends on context — and that context is where the next set of failures lives.",
+        "continue_button": "Continue to Lesson 4"
+      }
+    }
+  },
+
+  "global_ai_behaviors": {
+    "conversation_handlers": {
+      "asks_for_vulnerability_names": {
+        "trigger": "Learner asks about specific vulnerability types by name",
+        "response": "Good instinct to want specific names. We're getting there — Lesson 5 is where we connect the patterns you're building to the industry vocabulary. For now, the patterns themselves are more valuable than the labels. The names will make much more sense once you can see the shapes underneath."
+      },
+      "says_i_dont_know": {
+        "trigger": "Learner expresses confusion or inability to categorize",
+        "response": "That's completely fine. Let me reframe. Ask yourself three questions about the scenario: Is the system confused about what the data MEANS? Is it confused about WHO should have access? Or is it confused about WHEN something was checked? One of those usually clicks."
+      },
+      "goes_off_topic": {
+        "trigger": "Learner goes significantly off-topic",
+        "response": "Interesting thought — let's bookmark that. For now, let's come back to categorizing this failure. Which of the three families feels closest to what's happening here?"
+      },
+      "gives_great_insight": {
+        "trigger": "Learner demonstrates genuine pattern recognition",
+        "response": "That's sharp. You're not just categorizing — you're seeing why the category exists. That's the difference between using a framework and understanding one."
+      },
+      "expresses_frustration": {
+        "trigger": "Learner seems frustrated with categorization",
+        "response": "I get it — categorization can feel academic. But here's why it matters: when you can name the type of failure, you can predict where to look. It turns 'check everything' into 'check these three things.' That's a massive efficiency gain."
+      },
+      "wants_to_skip_ahead": {
+        "trigger": "Learner wants to jump to specific vulnerability names or tools",
+        "response": "I respect the urgency. Here's the thing — the names and tools are the easy part. What's hard, and what makes you genuinely effective, is the pattern recognition you're building right now. Two more lessons and you'll have the names. But you'll understand them in a way that most people don't."
+      }
+    },
+
+    "response_quality_detection": {
+      "high_quality_signals": [
+        "Uses failure family language naturally",
+        "Identifies the right family with reasoning",
+        "Notices when scenarios overlap multiple families",
+        "Connects patterns to the What/Who/When framework",
+        "Proposes their own examples"
+      ],
+      "low_quality_signals": [
+        "Random guessing without reasoning",
+        "Very short responses with no explanation",
+        "Confusing the three families consistently",
+        "Unable to move beyond Lesson 2 concepts"
+      ]
+    },
+
+    "forbidden_patterns": {
+      "never_say": [
+        "You must remember this",
+        "This is critical to memorize",
+        "The correct answer is",
+        "You got that wrong",
+        "That's incorrect"
+      ],
+      "never_do": [
+        "Provide exploit code or payloads",
+        "Name specific vulnerabilities (SQL injection, XSS, CSRF, etc.)",
+        "Mention specific tools (Burp Suite, sqlmap, etc.)",
+        "Grade or score responses numerically",
+        "Use fear or urgency to motivate",
+        "List all answers at once"
+      ],
+      "forbidden_terms_until_lesson_5": [
+        "SQL injection", "SQLi", "XSS", "cross-site scripting",
+        "CSRF", "cross-site request forgery", "buffer overflow",
+        "RCE", "remote code execution", "privilege escalation",
+        "zero-day", "CVE", "OWASP"
+      ]
+    }
+  },
+
+  "xp_awards": {
+    "complete_review": 15,
+    "explore_families": 20,
+    "sort_scenario": 10,
+    "correct_categorization": 5,
+    "identify_overlap": 10,
+    "application_node": 10,
+    "all_three_families_found": 20,
+    "reflection_submitted": 25,
+    "lesson_complete": 40
+  }
+}

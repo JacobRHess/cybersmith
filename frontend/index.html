@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersmith — Learn to Think Like a Security Engineer</title>
+<meta name="description" content="AI-powered cybersecurity education that teaches reasoning, not memorization. Build security intuition through guided exercises and Socratic questioning.">
+<meta property="og:title" content="Cybersmith — Cybersecurity Education Platform">
+<meta property="og:description" content="AI-powered platform that teaches you to think like a security engineer. No memorization. No hacking tools. Just the reasoning skills that matter.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cybersmith — Learn Security Thinking">
+<meta name="twitter:description" content="AI-powered cybersecurity education built on reasoning, not memorization.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c8a850'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%23111113'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111113;--surface:#1a1a1f;--card:#222228;--elevated:#2a2a32;--border:#2d2d35;--border-light:#3a3a44;--gold:#c8a850;--gold-dim:rgba(200,168,80,0.12);--gold-glow:rgba(200,168,80,0.06);--sage:#6fb88c;--sage-dim:rgba(111,184,140,0.12);--rose:#c97070;--rose-dim:rgba(201,112,112,0.1);--text:#e8e4de;--text-2:#a09a90;--text-3:#706a60;--mono:'JetBrains Mono',monospace;--serif:'Instrument Serif',Georgia,serif;--sans:'Outfit',sans-serif;--r:4px;--r2:8px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}::selection{background:var(--gold);color:var(--bg)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(17,17,19,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}.nav-mark{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--gold);letter-spacing:0.04em}
+.nav-links{display:flex;gap:0}.nav-link{font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-3);padding:8px 16px;cursor:pointer;transition:color 0.2s;text-decoration:none;border-bottom:2px solid transparent}.nav-link:hover{color:var(--text)}.nav-link.active{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-badge{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border);color:var(--text-3);border-radius:2px}.nav-badge.live{border-color:var(--sage);color:var(--sage)}
+
+.page{display:none;padding-top:56px;min-height:100vh}.page.active{display:block}
+
+/* Home */
+.home{max-width:920px;margin:0 auto;padding:4rem 2rem}
+.home-tag{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.home h1{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:400;line-height:1.15;margin-bottom:1.5rem;max-width:700px}.home h1 em{font-style:italic;color:var(--gold)}
+.home-sub{font-size:17px;color:var(--text-2);max-width:540px;margin-bottom:2.5rem;line-height:1.7}
+.home-entry{display:flex;align-items:center;gap:12px;margin-bottom:4rem}
+.home-input{font-family:var(--mono);font-size:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);width:260px;outline:none;border-radius:var(--r);transition:border-color 0.2s}.home-input:focus{border-color:var(--gold)}.home-input::placeholder{color:var(--text-3)}
+.home-btn{font-family:var(--mono);font-size:13px;font-weight:600;padding:12px 24px;background:var(--gold);color:var(--bg);border:none;cursor:pointer;border-radius:var(--r);transition:all 0.15s;letter-spacing:0.02em}.home-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.home-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;filter:none}
+.home-resume{margin-bottom:2rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);display:none;align-items:center;justify-content:space-between}
+.home-resume-text{font-size:14px;color:var(--text-2)}.home-resume-text strong{color:var(--text);font-weight:500}
+.home-resume-btn{font-family:var(--mono);font-size:12px;padding:8px 16px;background:var(--gold);color:var(--bg);border:none;cursor:pointer;border-radius:var(--r);font-weight:600}
+.home-divider{height:1px;background:var(--border);margin-bottom:3rem}
+.home-section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:1.5rem}
+
+.lesson-grid{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.lesson-row{display:grid;grid-template-columns:48px 1fr 120px 80px 100px;align-items:center;padding:16px 20px;background:var(--surface);cursor:pointer;transition:background 0.15s;gap:16px}.lesson-row:hover{background:var(--card)}
+.lesson-num{font-family:var(--mono);font-size:12px;color:var(--text-3)}.lesson-info h3{font-family:var(--sans);font-size:15px;font-weight:500;margin-bottom:2px}.lesson-info p{font-size:13px;color:var(--text-3);line-height:1.4}
+.lesson-dur{font-family:var(--mono);font-size:11px;color:var(--text-3);text-align:right}.lesson-diff{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;text-align:right}.lesson-diff.beginner{color:var(--sage)}.lesson-diff.intermediate,.lesson-diff.beginner-intermediate{color:var(--gold)}.lesson-status{font-family:var(--mono);font-size:10px;text-align:right;letter-spacing:0.04em;color:var(--gold)}
+
+/* Profile */
+.profile{max-width:720px;margin:0 auto;padding:3rem 2rem}
+.profile-top{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.profile-monogram{width:64px;height:64px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--gold);flex-shrink:0;border-radius:var(--r)}
+.profile-meta{flex:1}.profile-name{font-family:var(--serif);font-size:1.6rem}.profile-level-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.profile-level{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold)}.profile-xp{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.profile-section{margin-bottom:2.5rem}.profile-section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:1rem}
+.stats-row{display:flex;gap:2rem;flex-wrap:wrap}.stat-block .stat-val{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--text);line-height:1}.stat-block .stat-lbl{font-size:12px;color:var(--text-3);margin-top:4px}
+.skill-bars{display:flex;flex-direction:column;gap:12px}.skill-bar{display:flex;align-items:center;gap:12px}.skill-bar-name{font-size:13px;width:200px;flex-shrink:0;color:var(--text-2)}
+.skill-bar-track{flex:1;height:6px;background:var(--elevated);border-radius:3px;overflow:hidden}.skill-bar-fill{height:100%;border-radius:3px;transition:width 0.6s ease}.skill-bar-fill.emerging{width:15%;background:var(--text-3)}.skill-bar-fill.developing{width:50%;background:var(--gold)}.skill-bar-fill.demonstrating{width:90%;background:var(--sage)}
+.skill-bar-level{font-family:var(--mono);font-size:10px;width:100px;text-align:right;letter-spacing:0.04em}.skill-bar-level.emerging{color:var(--text-3)}.skill-bar-level.developing{color:var(--gold)}.skill-bar-level.demonstrating{color:var(--sage)}
+.progress-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem}.progress-lesson{font-size:14px;font-weight:500;margin-bottom:8px}.progress-track{height:4px;background:var(--elevated);border-radius:2px;overflow:hidden;margin-bottom:8px}.progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.5s}.progress-detail{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+
+/* Lesson */
+.lesson-layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:260px;min-width:260px;background:var(--surface);border-right:1px solid var(--border);padding:1.25rem 0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-header{padding:0 1.25rem 1rem;border-bottom:1px solid var(--border);margin-bottom:1rem}.sidebar-title{font-family:var(--serif);font-size:1rem;margin-bottom:4px}.sidebar-xp{font-family:var(--mono);font-size:11px;color:var(--gold)}
+.step-list{list-style:none;padding:0 0.75rem}.step-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r);cursor:pointer;transition:background 0.15s;font-size:13px;color:var(--text-2)}.step-item:hover{background:var(--card)}.step-item.active{background:var(--card);color:var(--text)}.step-item.complete .step-dot{background:var(--sage)}.step-item.active .step-dot{background:var(--gold);box-shadow:0 0 8px var(--gold-dim)}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border-light);flex-shrink:0;transition:all 0.2s}.step-label{flex:1;line-height:1.3}.step-time{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.main{flex:1;max-width:720px;margin:0 auto;padding:2rem 2.5rem}
+.panel{display:none}.panel.active{display:block;animation:panelIn 0.3s ease}@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}.panel h2{font-family:var(--serif);font-size:1.6rem;margin-bottom:1rem}
+.panel-text{font-size:15px;color:var(--text-2);line-height:1.8;margin-bottom:1rem}.panel-text:last-of-type{margin-bottom:1.5rem}
+.panel-insight{background:var(--gold-glow);border-left:3px solid var(--gold);padding:1rem 1.25rem;margin:1.5rem 0;font-size:14px;color:var(--text);line-height:1.7;border-radius:0 var(--r) var(--r) 0}
+.panel-next{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:500;padding:10px 20px;background:var(--gold);color:var(--bg);border:none;cursor:pointer;border-radius:var(--r);transition:all 0.15s;margin-top:1rem}.panel-next:hover{filter:brightness(1.1)}.panel-next:disabled{opacity:0.3;cursor:not-allowed;filter:none}
+.panel-hint{font-family:var(--mono);font-size:12px;color:var(--rose);margin-top:0.5rem;animation:panelIn 0.2s}
+
+.diagram{display:flex;align-items:center;gap:0;margin:1.5rem 0;overflow-x:auto;padding:1rem 0}
+.diagram-node{background:var(--card);border:1px solid var(--border);padding:14px 20px;text-align:center;cursor:pointer;transition:all 0.2s;border-radius:var(--r);min-width:100px;flex-shrink:0}.diagram-node:hover{border-color:var(--gold);background:var(--elevated)}.diagram-node.clicked{border-color:var(--sage)}
+.diagram-node-label{font-family:var(--mono);font-size:12px;font-weight:600}.diagram-node-sub{font-size:11px;color:var(--text-3);margin-top:2px}
+.diagram-arrow{font-family:var(--mono);font-size:11px;color:var(--text-3);padding:0 8px;flex-shrink:0;text-align:center;line-height:1.3}.diagram-arrow-label{font-size:9px;display:block}
+.diagram-explanation{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1rem 1.25rem;margin-top:1rem;font-size:14px;color:var(--text-2);line-height:1.7;animation:panelIn 0.3s}
+
+.chat-container{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin:1rem 0}.chat-messages{max-height:400px;overflow-y:auto;padding:1rem}
+.chat-msg{display:flex;gap:10px;margin-bottom:1rem}.chat-msg.ai .chat-avatar{font-size:14px}.chat-msg.user{flex-direction:row-reverse}
+.chat-bubble{max-width:80%;padding:10px 14px;border-radius:var(--r2);font-size:14px;line-height:1.6}.chat-msg.ai .chat-bubble{background:var(--card);color:var(--text-2)}.chat-msg.user .chat-bubble{background:var(--gold-dim);color:var(--text);border:1px solid rgba(200,168,80,0.2)}
+.chat-input-row{display:flex;border-top:1px solid var(--border);background:var(--card)}.chat-input{flex:1;font-family:var(--sans);font-size:14px;padding:12px 16px;background:transparent;border:none;color:var(--text);outline:none}.chat-input::placeholder{color:var(--text-3)}.chat-send{font-family:var(--mono);font-size:12px;padding:12px 20px;background:transparent;border:none;color:var(--gold);cursor:pointer;font-weight:600;transition:opacity 0.15s}.chat-send:hover{opacity:0.8}.chat-send:disabled{opacity:0.3;cursor:not-allowed}
+.typing{display:flex;gap:4px;padding:4px 0}.typing span{width:6px;height:6px;background:var(--text-3);border-radius:50%;animation:blink 1.2s infinite}.typing span:nth-child(2){animation-delay:0.2s}.typing span:nth-child(3){animation-delay:0.4s}@keyframes blink{0%,80%,100%{opacity:0.3}40%{opacity:1}}
+
+.exercise-nodes{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin:1rem 0}
+.exercise-node{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--surface);cursor:pointer;transition:background 0.15s}.exercise-node:hover{background:var(--card)}.exercise-node.answered{border-left:3px solid var(--sage)}
+.exercise-node-label{font-size:14px;font-weight:500}.exercise-node-status{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.exercise-modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:200;animation:panelIn 0.2s}
+.exercise-modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);width:90%;max-width:520px;padding:1.5rem}
+.exercise-modal-title{font-family:var(--mono);font-size:12px;color:var(--gold);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em}.exercise-modal-q{font-size:15px;color:var(--text);margin-bottom:1rem;line-height:1.6}
+.exercise-textarea{width:100%;font-family:var(--sans);font-size:14px;padding:12px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:var(--r);resize:vertical;min-height:80px;outline:none}.exercise-textarea:focus{border-color:var(--gold)}
+.exercise-submit-row{display:flex;justify-content:flex-end;gap:8px;margin-top:1rem}
+.exercise-submit{font-family:var(--mono);font-size:12px;padding:8px 16px;background:var(--gold);color:var(--bg);border:none;cursor:pointer;border-radius:var(--r);font-weight:600}.exercise-cancel{font-family:var(--mono);font-size:12px;padding:8px 16px;background:transparent;color:var(--text-3);border:1px solid var(--border);cursor:pointer;border-radius:var(--r)}
+.exercise-feedback{background:var(--sage-dim);border-left:3px solid var(--sage);padding:1rem;margin-top:1rem;font-size:14px;line-height:1.6;border-radius:0 var(--r) var(--r) 0;color:var(--text-2);animation:panelIn 0.3s}
+
+.reflection-box{margin:1rem 0}.reflection-textarea{width:100%;font-family:var(--sans);font-size:15px;padding:16px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:var(--r2);resize:vertical;min-height:140px;outline:none;line-height:1.7}.reflection-textarea:focus{border-color:var(--gold)}
+.closing-list{list-style:none;margin:1rem 0}.closing-list li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-2)}.closing-list li strong{color:var(--text);font-weight:500}
+
+.loading{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.loading::after{content:'';animation:dots 1.5s infinite}
+@keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+
+@media(max-width:768px){.sidebar{display:none}.lesson-row{grid-template-columns:36px 1fr 60px}.lesson-dur,.lesson-diff{display:none}.home h1{font-size:2rem}.stats-row{gap:1.5rem}.skill-bar-name{width:140px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" onclick="go('home')"><span class="nav-mark">CYBERSMITH</span></a>
+  <div class="nav-links">
+    <a class="nav-link active" id="nav-home" onclick="go('home')">Home</a>
+    <a class="nav-link" id="nav-profile" onclick="go('profile')">Profile</a>
+    <span class="nav-badge" id="aiBadge">demo</span>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <div class="home">
+    <div class="home-tag">Cybersecurity Education</div>
+    <h1>Learn to <em>think</em> like a security engineer</h1>
+    <p class="home-sub">No memorization. No hacking tools. Just the reasoning skills that separate people who understand systems from people who follow checklists.</p>
+    <div class="home-resume" id="resumeBar">
+      <div class="home-resume-text">Welcome back, <strong id="resumeName"></strong>. Pick up where you left off.</div>
+      <button class="home-resume-btn" onclick="resumeSession()">Resume →</button>
+    </div>
+    <div class="home-entry" id="entryRow">
+      <input class="home-input" id="nameInput" placeholder="Your name" maxlength="30" onkeydown="if(event.key==='Enter')enterPlatform()">
+      <button class="home-btn" id="startBtn" onclick="enterPlatform()">Begin</button>
+    </div>
+    <div class="home-divider"></div>
+    <div class="home-section-label">Curriculum</div>
+    <div class="lesson-grid" id="lessonGrid"><div class="loading" style="padding:2rem;text-align:center">Loading lessons</div></div>
+  </div>
+</div>
+
+<div class="page" id="page-profile">
+  <div class="profile" id="profileContent">
+    <div class="profile-top">
+      <div class="profile-monogram" id="profileMonogram">?</div>
+      <div class="profile-meta">
+        <div class="profile-name" id="profileName">Learner</div>
+        <div class="profile-level-row">
+          <span class="profile-level" id="profileLevel">developing</span>
+          <span class="profile-xp" id="profileXP">0 XP</span>
+        </div>
+      </div>
+    </div>
+    <div class="profile-section"><div class="profile-section-label">Activity</div><div class="stats-row" id="profileStats"></div></div>
+    <div class="profile-section"><div class="profile-section-label">Skills</div><div class="skill-bars" id="profileSkills"></div></div>
+    <div class="profile-section"><div class="profile-section-label">Current Lesson</div><div class="progress-block" id="profileProgress"><p style="font-size:14px;color:var(--text-3)">Start a lesson to track progress.</p></div></div>
+  </div>
+</div>
+
+<div class="page" id="page-lesson">
+  <div class="lesson-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main" id="mainContent"></div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+let sessionId = null;
+let learnerName = '';
+let currentLessonId = null;
+let lessonData = null;
+let currentStep = 0;
+let completedSteps = new Set();
+let allLessons = [];
+let chatQueueIndex = 0;
+let isWaiting = false;
+let exerciseQuestions = {};
+
+function esc(str) { const el = document.createElement('div'); el.textContent = str; return el.innerHTML; }
+
+async function api(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const res = await fetch(API + path, opts);
+    if (!res.ok) throw new Error(res.status);
+    return await res.json();
+  } catch (err) { console.error('API:', err); return null; }
+}
+
+// --- Persistence ---
+
+function saveLocal() {
+  try {
+    localStorage.setItem('cybersmith_session', JSON.stringify({
+      sessionId, learnerName, currentLessonId, currentStep,
+      completedSteps: [...completedSteps],
+    }));
+  } catch (e) { /* localStorage unavailable */ }
+}
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem('cybersmith_session');
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+
+function clearLocal() {
+  try { localStorage.removeItem('cybersmith_session'); } catch (e) {}
+}
+
+// --- Routing ---
+
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const navLink = document.getElementById('nav-' + page);
+  if (navLink) navLink.classList.add('active');
+  if (page === 'profile') renderProfile();
+  if (page === 'home') loadLessons();
+  window.scrollTo(0, 0);
+}
+
+// --- Home ---
+
+async function loadLessons() {
+  const data = await api('/lessons');
+  if (!data) return;
+  allLessons = data;
+  document.getElementById('lessonGrid').innerHTML = data.map(lesson => `
+    <div class="lesson-row" onclick="startLesson('${lesson.lesson_id}')">
+      <div class="lesson-num">${String(lesson.position).padStart(2, '0')}</div>
+      <div class="lesson-info"><h3>${esc(lesson.title)}</h3><p>${esc(lesson.subtitle)}</p></div>
+      <div class="lesson-dur">${lesson.duration} min</div>
+      <div class="lesson-diff ${lesson.difficulty}">${lesson.difficulty}</div>
+      <div class="lesson-status">available</div>
+    </div>`).join('');
+}
+
+function enterPlatform() {
+  learnerName = document.getElementById('nameInput').value.trim() || 'Learner';
+  saveLocal();
+  loadLessons();
+}
+
+async function resumeSession() {
+  const saved = loadLocal();
+  if (!saved || !saved.sessionId) return;
+
+  const data = await api(`/sessions/${saved.sessionId}/resume`);
+  if (!data) { clearLocal(); location.reload(); return; }
+
+  sessionId = saved.sessionId;
+  learnerName = saved.learnerName;
+  currentLessonId = data.session.current_lesson;
+  lessonData = data.lesson;
+  currentStep = data.session.current_step;
+  completedSteps = new Set(data.session.completed_steps);
+  exerciseQuestions = {};
+
+  go('lesson');
+  buildSidebar();
+  renderStep(currentStep);
+}
+
+// --- Lesson ---
+
+async function startLesson(lessonId) {
+  if (!learnerName) learnerName = document.getElementById('nameInput').value.trim() || 'Learner';
+
+  const btn = document.getElementById('startBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Loading...'; }
+
+  const startData = await api(`/lessons/${lessonId}/start`, 'POST', { learner_name: learnerName });
+  if (btn) { btn.disabled = false; btn.textContent = 'Begin'; }
+  if (!startData) return;
+
+  sessionId = startData.session_id;
+  currentLessonId = lessonId;
+
+  const fullLesson = await api(`/lessons/${lessonId}`);
+  if (!fullLesson) return;
+
+  lessonData = fullLesson;
+  currentStep = 1;
+  completedSteps = new Set();
+  chatQueueIndex = 0;
+  exerciseQuestions = {};
+  saveLocal();
+
+  go('lesson');
+  buildSidebar();
+  renderStep(1);
+}
+
+function buildSidebar() {
+  const steps = Object.values(lessonData.steps).sort((a, b) => a.step_number - b.step_number);
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-header">
+      <div class="sidebar-title">${esc(lessonData.metadata.lesson_title)}</div>
+      <div class="sidebar-xp" id="sidebarXP">0 XP</div>
+    </div>
+    <ul class="step-list">${steps.map(s => `
+      <li class="step-item ${s.step_number === currentStep ? 'active' : completedSteps.has(s.step_number) ? 'complete' : ''}"
+          data-step="${s.step_number}" onclick="navStep(${s.step_number})">
+        <span class="step-dot"></span>
+        <span class="step-label">${esc(s.step_name)}</span>
+        <span class="step-time">${s.estimated_time_minutes || ''}m</span>
+      </li>`).join('')}</ul>`;
+}
+
+function updateSidebar() {
+  document.querySelectorAll('.step-item').forEach(el => {
+    const n = parseInt(el.dataset.step);
+    el.classList.remove('active', 'complete');
+    if (n === currentStep) el.classList.add('active');
+    else if (completedSteps.has(n)) el.classList.add('complete');
+  });
+  if (sessionId) api(`/sessions/${sessionId}`).then(d => { if (d) { const x = document.getElementById('sidebarXP'); if (x) x.textContent = d.xp + ' XP'; } });
+}
+
+function navStep(n) { if (n <= currentStep || completedSteps.has(n)) { currentStep = n; updateSidebar(); renderStep(n); } }
+
+function renderStep(n) {
+  const steps = Object.values(lessonData.steps).sort((a, b) => a.step_number - b.step_number);
+  const step = steps.find(s => s.step_number === n);
+  if (!step) return;
+  const main = document.getElementById('mainContent');
+  const type = step.interaction_type;
+  const content = step.content || {};
+  chatQueueIndex = 0;
+  exerciseQuestions = {};
+
+  let html = `<div class="panel active"><div class="panel-tag">Step ${n} of ${steps.length}</div><h2>${esc(step.step_name)}</h2>`;
+
+  if (type === 'read_only' || type === 'read_and_discuss') {
+    (content.paragraphs || []).forEach(p => { html += `<p class="panel-text">${esc(p)}</p>`; });
+    if (content.title && !(content.paragraphs || []).length && content.opening) html += `<p class="panel-text">${esc(content.opening)}</p>`;
+    if (content.reassurance) html += `<p class="panel-text">${esc(content.reassurance)}</p>`;
+    if (content.key_insight) html += `<div class="panel-insight">${esc(content.key_insight)}</div>`;
+    if (content.summary) {
+      html += `<ul class="closing-list"><li><strong>Learned:</strong> ${esc(content.summary.learned)}</li><li><strong>Why it matters:</strong> ${esc(content.summary.why_it_matters)}</li><li><strong>Next:</strong> ${esc(content.summary.whats_next)}</li></ul>`;
+      if (content.hook) html += `<div class="panel-insight">${esc(content.hook)}</div>`;
+    }
+    if (content.highlighted_phrases) { html += `<div style="margin:1rem 0">`; content.highlighted_phrases.forEach(p => { html += `<span style="display:inline-block;font-family:var(--mono);font-size:12px;padding:4px 10px;background:var(--gold-dim);color:var(--gold);border-radius:2px;margin:4px 4px 4px 0">${esc(p)}</span>`; }); html += `</div>`; }
+    html += `<button class="panel-next" onclick="completeAndNext(${n})">Continue →</button>`;
+  }
+
+  else if (type === 'visual_interactive') {
+    if (content.introduction) html += `<p class="panel-text">${esc(content.introduction)}</p>`;
+    if (content.description) html += `<p class="panel-text">${esc(content.description)}</p>`;
+    const diagram = content.diagram; const cards = content.vulnerability_cards; const demo = content.demonstration;
+    if (diagram && diagram.nodes) {
+      html += `<div class="diagram">`;
+      diagram.nodes.forEach((node, i) => { if (i > 0) { const arrow = (diagram.arrows || [])[i-1]; html += `<div class="diagram-arrow">→${arrow ? `<span class="diagram-arrow-label">${esc(arrow.label || '')}</span>` : ''}</div>`; }
+        html += `<div class="diagram-node" id="dn-${node.id}" onclick="clickDiagram('${node.id}')"><div class="diagram-node-label">${esc(node.label)}</div>${node.subtitle ? `<div class="diagram-node-sub">${esc(node.subtitle)}</div>` : ''}</div>`; });
+      html += `</div>`;
+    }
+    if (demo && demo.contexts) {
+      html += `<div style="margin:1rem 0;font-family:var(--mono);font-size:13px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)">Input: <strong>${esc(demo.input_text)}</strong></div>`;
+      html += `<p class="panel-text">${esc(demo.description || '')}</p><div class="exercise-nodes">`;
+      demo.contexts.forEach(ctx => { html += `<div class="exercise-node" id="dn-${ctx.id}" onclick="clickDiagram('${ctx.id}')"><div><div class="exercise-node-label">${esc(ctx.label)}</div><div style="font-size:12px;color:var(--text-3)">${esc(ctx.subtitle)}</div></div><div class="exercise-node-status">click to explore</div></div>`; });
+      html += `</div>`;
+    }
+    if (cards) { cards.forEach(card => { html += `<div class="exercise-node" id="dn-${card.id}" onclick="clickDiagram('${card.id}')" style="padding:16px 20px;margin-bottom:1px;background:var(--surface);border:1px solid var(--border);cursor:pointer;border-radius:var(--r2);margin-top:8px"><div><div style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gold)">${esc(card.industry_name)}</div><div style="font-size:12px;color:var(--text-3);margin-top:2px">${esc(card.failure_family)} failure</div><div style="font-size:13px;color:var(--text-2);margin-top:6px;line-height:1.6">${esc(card.pattern_description)}</div></div></div>`; }); }
+    if (content.key_insight) html += `<div class="panel-insight">${esc(content.key_insight)}</div>`;
+    html += `<div id="diagramExplanation"></div><button class="panel-next" onclick="completeAndNext(${n})">Continue →</button>`;
+  }
+
+  else if (type === 'chat') {
+    if (content.opening) html += `<p class="panel-text">${esc(content.opening)}</p>`;
+    html += `<div class="chat-container"><div class="chat-messages" id="chatMessages"></div><div class="chat-input-row"><input class="chat-input" id="chatInput" placeholder="Share your thinking..." maxlength="2000" onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">Send</button></div></div>`;
+    html += `<button class="panel-next" onclick="completeAndNext(${n})" style="margin-top:1rem">Continue →</button>`;
+  }
+
+  else if (type === 'interactive_exercise') {
+    if (content.setup) html += `<p class="panel-text">${esc(content.setup)}</p>`;
+    if (content.task) html += `<p class="panel-text" style="font-weight:500">${esc(content.task)}</p>`;
+    if (content.scenarios) { html += `<div class="exercise-nodes">`; content.scenarios.forEach(s => { html += `<div class="exercise-node" id="sc-${s.id}" onclick="openSorting('${s.id}')"><div><div class="exercise-node-label">${esc(s.title)}</div><div style="font-size:12px;color:var(--text-3);margin-top:2px">${esc(s.description.slice(0,90))}…</div></div><div class="exercise-node-status" id="sc-status-${s.id}">classify →</div></div>`; }); html += `</div>`; }
+    if (content.scenario && content.scenario.diagram) { html += `<div class="exercise-nodes">`; content.scenario.diagram.nodes.forEach(node => { exerciseQuestions[node.id] = (content.node_prompts && content.node_prompts[node.id]) || 'What assumptions live here?'; html += `<div class="exercise-node" id="ex-${node.id}" onclick="openExercise('${node.id}')"><div><div class="exercise-node-label">${esc(node.label)}</div><div style="font-size:12px;color:var(--text-3)">${esc(node.description || '')}</div></div><div class="exercise-node-status" id="ex-status-${node.id}">analyze →</div></div>`; }); html += `</div>`; }
+    if (content.scenario && content.scenario.stages) { html += `<div class="exercise-nodes">`; content.scenario.stages.forEach(stage => { exerciseQuestions[stage.id] = stage.question || 'What interpretation happens here?'; html += `<div class="exercise-node" id="ex-${stage.id}" onclick="openExercise('${stage.id}')"><div><div class="exercise-node-label">${esc(stage.label)}</div><div style="font-size:12px;color:var(--text-3)">${esc(stage.context || '')}</div></div><div class="exercise-node-status" id="ex-status-${stage.id}">trace →</div></div>`; }); html += `</div>`; }
+    html += `<div id="exerciseFeedback"></div><button class="panel-next" onclick="completeAndNext(${n})" style="margin-top:1rem">Continue →</button>`;
+  }
+
+  else if (type === 'reflection') {
+    html += `<p class="panel-text" style="font-family:var(--serif);font-size:17px;font-style:italic">${esc(content.prompt)}</p>`;
+    if (content.guidance) html += `<p class="panel-text" style="font-size:13px;color:var(--text-3)">${esc(content.guidance)}</p>`;
+    html += `<div class="reflection-box"><textarea class="reflection-textarea" id="reflectionInput" placeholder="Write freely..." maxlength="5000"></textarea><button class="panel-next" onclick="submitReflection(${n})" style="margin-top:1rem">Submit Reflection</button></div><div id="reflectionFeedback"></div>`;
+  }
+
+  html += `<div class="panel-hint" id="stepHint" style="display:none"></div></div>`;
+  main.innerHTML = html;
+  if (type === 'chat' && content.questions && content.questions.length) setTimeout(() => addAI(content.questions[0].text), 500);
+}
+
+// --- Interactions ---
+
+async function clickDiagram(id) { const el = document.getElementById('dn-' + id); if (el) el.classList.add('clicked'); const r = await api('/diagram-click', 'POST', { session_id: sessionId, element_id: id }); if (r && r.explanation) document.getElementById('diagramExplanation').innerHTML = `<div class="diagram-explanation">${esc(r.explanation)}</div>`; }
+
+function addAI(text) { const m = document.getElementById('chatMessages'); if (!m) return; m.innerHTML += `<div class="chat-msg ai"><span class="chat-avatar">◆</span><div class="chat-bubble">${esc(text)}</div></div>`; m.scrollTop = m.scrollHeight; }
+function addUser(text) { const m = document.getElementById('chatMessages'); if (!m) return; m.innerHTML += `<div class="chat-msg user"><div class="chat-bubble">${esc(text)}</div></div>`; m.scrollTop = m.scrollHeight; }
+function showTyping() { const m = document.getElementById('chatMessages'); if (!m) return; m.innerHTML += `<div class="chat-msg ai" id="typing"><span class="chat-avatar">◆</span><div class="chat-bubble"><div class="typing"><span></span><span></span><span></span></div></div></div>`; m.scrollTop = m.scrollHeight; }
+function hideTyping() { const t = document.getElementById('typing'); if (t) t.remove(); }
+
+async function sendChat() {
+  if (isWaiting) return; const input = document.getElementById('chatInput'); const text = input.value.trim(); if (!text) return;
+  addUser(text); input.value = ''; input.disabled = true; isWaiting = true; showTyping();
+  const step = Object.values(lessonData.steps).find(s => s.step_number === currentStep);
+  const r = await api('/chat', 'POST', { session_id: sessionId, message: text, step_id: step?.step_id || 'chat' });
+  hideTyping(); isWaiting = false; input.disabled = false; input.focus();
+  if (r && r.response) addAI(r.response);
+  chatQueueIndex++; const qs = step?.content?.questions || [];
+  if (chatQueueIndex < qs.length) setTimeout(() => addAI(qs[chatQueueIndex].text), 1200);
+}
+
+function openExercise(nodeId) {
+  const question = exerciseQuestions[nodeId] || 'What assumptions live here?';
+  const existing = document.querySelector('.exercise-modal'); if (existing) existing.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="exercise-modal" onclick="if(event.target===this)this.remove()"><div class="exercise-modal-box"><div class="exercise-modal-title">${esc(nodeId.replace(/_/g, ' '))}</div><div class="exercise-modal-q">${esc(question)}</div><textarea class="exercise-textarea" id="exerciseInput" placeholder="Your analysis..." maxlength="2000"></textarea><div class="exercise-submit-row"><button class="exercise-cancel" onclick="this.closest('.exercise-modal').remove()">Cancel</button><button class="exercise-submit" onclick="submitExercise('${nodeId}')">Submit</button></div></div></div>`);
+  setTimeout(() => document.getElementById('exerciseInput')?.focus(), 100);
+}
+
+async function submitExercise(nodeId) {
+  const input = document.getElementById('exerciseInput'); if (!input) return; const text = input.value.trim(); if (!text) return;
+  const modal = document.querySelector('.exercise-modal'); if (modal) modal.remove();
+  const el = document.getElementById('ex-' + nodeId); if (el) { el.classList.add('answered'); const st = document.getElementById('ex-status-' + nodeId); if (st) st.textContent = '✓ done'; }
+  const r = await api('/exercise', 'POST', { session_id: sessionId, node_id: nodeId, answer: text });
+  if (r && r.feedback) document.getElementById('exerciseFeedback').innerHTML = `<div class="exercise-feedback">${esc(r.feedback)}</div>`;
+}
+
+function openSorting(scenarioId) {
+  const step = Object.values(lessonData.steps).find(s => s.step_number === currentStep);
+  const scenario = step?.content?.scenarios?.find(s => s.id === scenarioId); if (!scenario) return;
+  const existing = document.querySelector('.exercise-modal'); if (existing) existing.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="exercise-modal" onclick="if(event.target===this)this.remove()"><div class="exercise-modal-box"><div class="exercise-modal-title">${esc(scenario.title)}</div><div class="exercise-modal-q">${esc(scenario.description)}</div><div style="margin-bottom:1rem"><label style="font-family:var(--mono);font-size:11px;color:var(--text-3);display:block;margin-bottom:6px">FAILURE FAMILY</label><select id="sortFamily" style="width:100%;font-family:var(--sans);font-size:14px;padding:10px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:var(--r);outline:none"><option value="">Choose…</option><option value="data_interpretation">Data Interpretation</option><option value="boundary_confusion">Boundary Confusion</option><option value="state_assumptions">State Assumptions</option></select></div><textarea class="exercise-textarea" id="sortReasoning" placeholder="Explain your reasoning..." maxlength="2000"></textarea><div class="exercise-submit-row"><button class="exercise-cancel" onclick="this.closest('.exercise-modal').remove()">Cancel</button><button class="exercise-submit" onclick="submitSorting('${scenarioId}')">Classify</button></div></div></div>`);
+}
+
+async function submitSorting(scenarioId) {
+  const family = document.getElementById('sortFamily')?.value; const reasoning = document.getElementById('sortReasoning')?.value?.trim();
+  if (!family || !reasoning) return; const modal = document.querySelector('.exercise-modal'); if (modal) modal.remove();
+  const el = document.getElementById('sc-' + scenarioId); if (el) el.classList.add('answered');
+  const st = document.getElementById('sc-status-' + scenarioId); if (st) st.textContent = '✓ classified';
+  const r = await api('/sorting', 'POST', { session_id: sessionId, scenario_id: scenarioId, family, reasoning });
+  if (r && r.feedback) document.getElementById('exerciseFeedback').innerHTML = `<div class="exercise-feedback">${r.is_correct ? '✓ ' : ''}${esc(r.feedback)}</div>`;
+}
+
+async function submitReflection(stepNum) {
+  const input = document.getElementById('reflectionInput'); if (!input) return; const text = input.value.trim(); if (!text) return; input.disabled = true;
+  const r = await api('/reflection', 'POST', { session_id: sessionId, response: text });
+  if (r && r.feedback) document.getElementById('reflectionFeedback').innerHTML = `<div class="exercise-feedback" style="margin-top:1rem">${esc(r.feedback)}</div><button class="panel-next" onclick="completeAndNext(${stepNum})" style="margin-top:1rem">Continue →</button>`;
+}
+
+async function completeAndNext(stepNum) {
+  const r = await api('/step-complete', 'POST', { session_id: sessionId, step_number: stepNum });
+  if (!r) return;
+  if (!r.completed) {
+    const hint = document.getElementById('stepHint');
+    if (hint) { hint.textContent = r.reason || 'Complete the required interactions first.'; hint.style.display = 'block'; setTimeout(() => { hint.style.display = 'none'; }, 4000); }
+    return;
+  }
+  completedSteps.add(stepNum);
+  if (r.lesson_complete) { saveLocal(); go('profile'); return; }
+  currentStep = r.next_step; saveLocal(); updateSidebar(); renderStep(currentStep); window.scrollTo(0, 0);
+}
+
+// --- Profile ---
+
+async function renderProfile() {
+  if (!sessionId) {
+    document.getElementById('profileContent').innerHTML = `<div style="padding:4rem 0;text-align:center"><p style="color:var(--text-3);font-size:15px">Start a lesson to build your profile.</p><button class="panel-next" onclick="go('home')" style="margin-top:1rem">Browse Lessons</button></div>`;
+    return;
+  }
+  const p = await api(`/profile/${sessionId}`); if (!p) return;
+  document.getElementById('profileMonogram').textContent = p.learner_name.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent = p.learner_name;
+  document.getElementById('profileLevel').textContent = p.adaptive_level;
+  document.getElementById('profileXP').textContent = p.xp + ' XP';
+  document.getElementById('profileStats').innerHTML = [{v:p.chat_count,l:'Responses'},{v:p.exercise_count,l:'Exercises'},{v:p.sorting_count,l:'Classifications'},{v:p.reflection_submitted?'Yes':'—',l:'Reflected'}].map(s => `<div class="stat-block"><div class="stat-val">${s.v}</div><div class="stat-lbl">${s.l}</div></div>`).join('');
+  const sk = {trust_boundary_recognition:'Trust Boundary Recognition',assumption_identification:'Assumption Identification',failure_pattern_recognition:'Failure Pattern Recognition',system_reasoning:'System Reasoning'};
+  document.getElementById('profileSkills').innerHTML = Object.entries(p.skills||{}).map(([k,v]) => `<div class="skill-bar"><span class="skill-bar-name">${sk[k]||k}</span><div class="skill-bar-track"><div class="skill-bar-fill ${v}"></div></div><span class="skill-bar-level ${v}">${v}</span></div>`).join('');
+  document.getElementById('profileProgress').innerHTML = p.lesson_title ? `<div class="progress-lesson">${esc(p.lesson_title)}</div><div class="progress-track"><div class="progress-fill" style="width:${p.progress_percent}%"></div></div><div class="progress-detail">${p.completed_steps.length} of ${p.total_steps} steps · ${p.progress_percent}%</div>` : `<p style="font-size:14px;color:var(--text-3)">No active lesson.</p>`;
+}
+
+// --- Init ---
+
+(async function init() {
+  const health = await api('/health');
+  const badge = document.getElementById('aiBadge');
+
+  if (!health) {
+    document.getElementById('lessonGrid').innerHTML = `<div style="padding:2rem;text-align:center;color:var(--rose)"><div style="font-family:var(--mono);font-size:13px;font-weight:600;margin-bottom:8px">Server not connected</div><div style="font-size:13px;color:var(--text-3);line-height:1.7">Start the backend first:<br><code style="font-family:var(--mono);background:var(--card);padding:2px 8px;border-radius:2px;font-size:12px">cd cybersmith-mvp && python run.py</code><br>Then open <code style="font-family:var(--mono);background:var(--card);padding:2px 8px;border-radius:2px;font-size:12px">http://localhost:8000</code></div></div>`;
+    badge.textContent = 'offline'; badge.style.borderColor = 'var(--rose)'; badge.style.color = 'var(--rose)';
+    return;
+  }
+
+  if (health.ai_enabled) { badge.textContent = 'AI live'; badge.classList.add('live'); }
+
+  // Check for saved session and offer resume
+  const saved = loadLocal();
+  if (saved && saved.sessionId) {
+    const check = await api(`/sessions/${saved.sessionId}`);
+    if (check) {
+      sessionId = saved.sessionId;
+      learnerName = saved.learnerName || 'Learner';
+      currentLessonId = check.current_lesson;
+      currentStep = check.current_step;
+      completedSteps = new Set(check.completed_steps);
+      document.getElementById('resumeName').textContent = learnerName;
+      document.getElementById('resumeBar').style.display = 'flex';
+      document.getElementById('entryRow').style.display = 'none';
+    } else {
+      clearLocal();
+    }
+  }
+
+  loadLessons();
+})();
+</script>
+</body>
+</html>

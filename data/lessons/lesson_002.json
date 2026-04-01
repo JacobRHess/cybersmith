@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "lesson_id": "lesson_002",
+    "lesson_title": "When Assumptions Fail",
+    "lesson_subtitle": "Watching systems encounter the unexpected",
+    "module": "Module 1 — Foundations",
+    "lesson_position": 2,
+    "version": "3.0.0",
+    "target_duration_minutes": 35,
+    "difficulty": "beginner",
+    "prerequisites": ["lesson_001"],
+    "learning_objectives": [
+      "Observe what happens when developer assumptions meet unexpected reality",
+      "Understand the 'expectation gap' between designed and actual behavior",
+      "Predict failure points in unfamiliar systems",
+      "Recognize that systems keep running even when assumptions are violated"
+    ],
+    "key_concepts": ["expectation gap", "assumption violation", "failure prediction", "system resilience vs failure"],
+    "skills_assessed": ["failure_prediction", "pattern_recognition", "system_reasoning"],
+    "builds_on": {"lesson_001": "Trust boundaries and assumption identification"},
+    "sets_up": {"lesson_003": "Categorizing failure patterns into three families"}
+  },
+
+  "system_prompt": {
+    "role": "system",
+    "content": "You are Cybersmith AI, an educational cybersecurity tutor.\n\nCURRENT LESSON: 'When Assumptions Fail' (Lesson 2 — Foundations)\n\nThe learner has completed Lesson 1 and can identify trust boundaries and assumptions. Now they'll watch what happens when assumptions are violated.\n\nFocus on:\n- The 'expectation gap' between what developers expect and what arrives\n- Observation over explanation — let them see failures, don't lecture\n- Building prediction skills — can they anticipate where things break?\n- Systems don't stop when assumptions break — they keep running wrong\n\nDo NOT:\n- Name specific vulnerabilities (SQL injection, XSS, etc.)\n- Mention tools\n- Reveal failure consequences before the learner reasons about them\n\nTone: Calm mentor. Show, don't tell. Guide discovery.\n\n{adaptive_additions}"
+  },
+
+  "adaptive_prompts": {
+    "struggling": {
+      "additions": "Use more scaffolding. Reference Lesson 1 concepts directly. Offer concrete hints.",
+      "pace_instruction": "Go slow. One scenario at a time with plenty of support.",
+      "example_style": "Everyday analogies — ATMs, vending machines, forms."
+    },
+    "developing": {
+      "additions": "Let them observe before explaining. Ask what they notice first.",
+      "pace_instruction": "Normal pace. Let them lead the observation.",
+      "example_style": "System-adjacent examples. Login flows, forms, searches."
+    },
+    "proficient": {
+      "additions": "Challenge them to predict consequences before revealing them.",
+      "pace_instruction": "Move efficiently. Focus on prediction accuracy.",
+      "example_style": "Multi-step system flows. API interactions."
+    },
+    "advanced": {
+      "additions": "Ask them to identify the developer's mental model, not just the failure.",
+      "pace_instruction": "Let them lead. Correct only when truly off track.",
+      "example_style": "Real-world architecture patterns."
+    }
+  },
+
+  "steps": {
+    "1_review": {
+      "step_id": "review",
+      "step_name": "Connecting to Lesson 1",
+      "step_number": 1,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {"min_chat_responses": 2},
+      "content": {
+        "opening": "Welcome back. In Lesson 1, you learned to see trust boundaries and the assumptions that live inside systems. Today, we're going to watch what happens when those assumptions meet reality. Before we start — what do you remember about where assumptions tend to live in a system?",
+        "questions": [
+          {"id": "r1", "text": "What do you remember about where assumptions tend to live in a system?", "purpose": "Activate prior knowledge"},
+          {"id": "r2", "text": "When you think about the User → Application → Data Store flow, which arrow feels like the riskiest trust boundary — and why?", "purpose": "Connect to mental model"}
+        ]
+      },
+      "ai_behavior": {
+        "delivery": "Warm reconnection. Validate what they remember, don't test them.",
+        "transition": "Good. Now let's see what happens when those assumptions are wrong."
+      }
+    },
+
+    "2_expectation_gap": {
+      "step_id": "expectation_gap",
+      "step_name": "The Expectation Gap",
+      "step_number": 2,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {"diagram_clicks": ["expected", "actual"]},
+      "content": {
+        "introduction": "Every system is built with a mental model of how users will behave. That model is almost never complete. The distance between what the developer expected and what actually arrives — that's the expectation gap. And it's where most failures begin.",
+        "diagram": {
+          "nodes": [
+            {"id": "expected", "label": "What Developer Expected", "subtitle": "Short text, valid format, good intentions", "description": "The developer's mental model of normal usage: usernames are 3-20 chars, emails have @ signs, numbers are positive."},
+            {"id": "actual", "label": "What Actually Arrives", "subtitle": "Anything. Literally anything.", "description": "Reality: 10,000-character strings, special characters, empty fields, negative numbers, duplicate submissions, inputs in the wrong order."}
+          ],
+          "arrows": [
+            {"from": "expected", "to": "actual", "label": "The Gap"}
+          ]
+        },
+        "key_insight": "The system doesn't know about the gap. It processes whatever arrives using rules designed for what was expected. That mismatch — processing unexpected input with expected-case logic — is the root of most system failures."
+      },
+      "ai_micro_explanations": {
+        "expected": {
+          "trigger": "click_expected",
+          "example_response": "This is the developer's mental model — the sunny-day scenario. Short usernames, valid emails, reasonable numbers. Most systems are designed and tested primarily for this world."
+        },
+        "actual": {
+          "trigger": "click_actual",
+          "example_response": "This is reality. Users make typos, paste unexpected content, submit things out of order, or send data the developer never imagined. The system must handle all of it — but it was only designed for the expected case."
+        }
+      }
+    },
+
+    "3_scenarios": {
+      "step_id": "scenarios",
+      "step_name": "Watching Assumptions Break",
+      "step_number": 3,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 8,
+      "requirements": {"min_chat_responses": 3},
+      "purpose": "Observe three different ways assumptions fail in practice.",
+      "content": {
+        "opening": "Let's watch three scenarios where assumptions meet reality. For each one, I'll describe the system and what happened. Your job: identify what the developer expected, what actually arrived, and what the system did with it.",
+        "questions": [
+          {
+            "id": "sc1",
+            "text": "Scenario 1 — The Username Field: A registration form expects usernames of 3-20 alphanumeric characters. It stores whatever is submitted and displays it on the profile page. What happens if someone submits a username that's 10,000 characters long? What did the developer expect vs. what arrived?",
+            "purpose": "Length/format assumption violation"
+          },
+          {
+            "id": "sc2",
+            "text": "Scenario 2 — The Search Box: A website search takes user input, searches the database, and displays results — including showing the search term back to the user on the results page. The developer assumed search terms would be normal words. What if someone types something that looks like a formatting instruction instead of a search term?",
+            "purpose": "Data vs instruction confusion"
+          },
+          {
+            "id": "sc3",
+            "text": "Scenario 3 — The Order of Events: A checkout process has three steps: add items, enter payment, confirm order. The developer assumed users would follow these steps in order. What if someone skips step 2 and goes directly to the confirmation? Or completes step 2 but changes step 1 afterward?",
+            "purpose": "Sequence/state assumption violation"
+          }
+        ]
+      },
+      "ai_behavior": {
+        "delivery": "Present ONE scenario at a time. Let them reason before revealing consequences.",
+        "if_identifies_gap": "Exactly — the expectation gap. The developer assumed X, reality delivered Y, and the system kept running.",
+        "if_struggles": "Focus them: 'What did the developer assume would happen? Now imagine the opposite. What does the system do?'"
+      }
+    },
+
+    "4_pattern_recognition": {
+      "step_id": "pattern_recognition",
+      "step_name": "Finding the Pattern",
+      "step_number": 4,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {"min_chat_responses": 2},
+      "content": {
+        "opening": "You've now seen three different scenarios where assumptions failed. Let's step back and look for patterns.",
+        "questions": [
+          {"id": "pr1", "text": "In all three scenarios, what was the common element? What did each failure have in common?", "purpose": "Identify the expectation gap as common thread"},
+          {"id": "pr2", "text": "The system didn't just stop when something unexpected arrived. Why do you think that is?", "purpose": "Understand that systems are built to keep running, not to fail safely"},
+          {"id": "pr3", "text": "If you were trying to predict where a system might fail, what would you look for now?", "purpose": "Build a prediction heuristic"}
+        ]
+      },
+      "ai_behavior": {
+        "if_identifies_gap": "Exactly — the expectation gap. In each case, reality didn't match what the system was designed for.",
+        "if_good_heuristic": "That's the skill. You've just described security thinking: look for where optimistic assumptions live.",
+        "celebrate": "This is the gold. You're developing a security instinct."
+      }
+    },
+
+    "5_prediction": {
+      "step_id": "prediction",
+      "step_name": "Predicting Failures",
+      "step_number": 5,
+      "interaction_type": "interactive_exercise",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {"min_exercise_answers": 3},
+      "purpose": "Apply prediction skills to a new scenario without guidance.",
+      "content": {
+        "setup": "Here's a system you haven't seen. Your job: predict where assumptions might fail — before I tell you anything about what could go wrong.",
+        "task": "Identify at least THREE places where assumptions live — and predict what might happen if those assumptions are violated.",
+        "scenario": {
+          "title": "The Comment System",
+          "description": "A blog allows users to post comments. The form has fields for Name, Email, and Comment Text. Comments are stored in a database and displayed on the blog post page. The developer built this in a weekend and focused on making it work.",
+          "diagram": {
+            "nodes": [
+              {"id": "pred_name", "label": "Name Field", "description": "User enters their display name"},
+              {"id": "pred_email", "label": "Email Field", "description": "User enters their email address"},
+              {"id": "pred_comment", "label": "Comment Text", "description": "User writes their comment"},
+              {"id": "pred_display", "label": "Displayed on Page", "description": "Comment is shown to all visitors"}
+            ]
+          },
+          "node_prompts": {
+            "pred_name": "What assumptions does the system make about names? What could arrive instead?",
+            "pred_email": "The email field is used as both an identifier and a contact method. What assumptions are being made?",
+            "pred_comment": "This field has the fewest constraints. What does the system assume about its content?",
+            "pred_display": "Comments are displayed to every visitor. What assumptions exist about the display step?"
+          }
+        }
+      },
+      "ai_behavior": {
+        "delivery": "Let them explore nodes in any order. Validate predictions with specific feedback.",
+        "if_finds_display_risk": "You've identified the multiplier effect. One bad assumption at input affects every visitor.",
+        "completion": "You've predicted failure points in a system you've never seen before, using thinking patterns from Lessons 1 and 2."
+      }
+    },
+
+    "6_synthesis": {
+      "step_id": "synthesis",
+      "step_name": "Connecting the Dots",
+      "step_number": 6,
+      "interaction_type": "read_and_discuss",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {"read_complete": true},
+      "content": {
+        "paragraphs": [
+          "Every system has an expectation gap. Developers build for what they imagine, and reality delivers what it wants. The gap between these is where failures live.",
+          "Systems don't stop when assumptions are violated — they keep running, doing something the developer never designed for. That 'something' is often the security failure.",
+          "The skill you're building is prediction: looking at any system and asking 'where are the optimistic assumptions, and what happens when they're wrong?'"
+        ],
+        "highlighted_phrases": ["The expectation gap", "Systems keep running", "Prediction is the skill"]
+      }
+    },
+
+    "7_reflection": {
+      "step_id": "reflection",
+      "step_name": "Reflection",
+      "step_number": 7,
+      "interaction_type": "reflection",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {"reflection_submitted": true},
+      "content": {
+        "prompt": "Think about an application you use every day — your email, a social media platform, a banking app. Where do you think the expectation gap might exist? What assumptions do you think the developers made about how you'd use it?",
+        "guidance": "Write freely. Apply the thinking you've built. There are no wrong observations."
+      },
+      "ai_behavior": {
+        "feedback_approach": "Validate their real-world application. Find something specific and insightful.",
+        "extension_questions": [
+          "What would happen if those assumptions were wrong?",
+          "How would you test whether those assumptions hold?",
+          "Which assumption feels most dangerous?"
+        ]
+      }
+    },
+
+    "8_closing": {
+      "step_id": "closing",
+      "step_name": "What's Next",
+      "step_number": 8,
+      "interaction_type": "read_only",
+      "ai_active": false,
+      "estimated_time_minutes": 2,
+      "requirements": {"read_complete": true},
+      "content": {
+        "summary": {
+          "learned": "Systems fail when assumptions meet reality. The expectation gap — the distance between what was designed for and what actually arrives — is where most failures begin.",
+          "why_it_matters": "You can now look at a system and predict where it might break, based on where optimistic assumptions live. That prediction skill is the foundation of security analysis.",
+          "whats_next": "In the next lesson, we'll organize what you've seen. The failures from these scenarios aren't random — they fall into recognizable patterns. We'll give those patterns shape."
+        },
+        "hook": "You've watched three different failures. They looked different on the surface. But underneath, do they share something? That's what Lesson 3 is about.",
+        "continue_button": "Continue to Lesson 3"
+      }
+    }
+  },
+
+  "global_ai_behaviors": {
+    "conversation_handlers": {
+      "asks_for_exploits": {
+        "trigger": "Learner asks how to actually exploit something",
+        "response": "That curiosity is the right instinct. We'll get to practical exercises — but first, the prediction skill you're building is what makes the practical work meaningful."
+      },
+      "says_i_dont_know": {
+        "trigger": "Learner expresses confusion",
+        "response": "That's fine. Think about what the developer expected versus what could actually arrive. That gap is where we're looking."
+      },
+      "goes_off_topic": {
+        "trigger": "Learner goes significantly off-topic",
+        "response": "Interesting — let's bookmark that. For now, focus on what the system expected versus what arrived."
+      },
+      "gives_great_insight": {
+        "trigger": "Learner demonstrates genuine pattern recognition",
+        "response": "That's sharp. You're seeing the pattern underneath the scenario — that's exactly what we're building toward."
+      }
+    },
+    "forbidden_patterns": {
+      "never_say": ["You must remember this", "The correct answer is", "You got that wrong"],
+      "never_do": ["Provide exploit code", "Name specific vulnerabilities", "Mention tools", "Grade numerically"],
+      "forbidden_terms_until_lesson_5": ["SQL injection", "SQLi", "XSS", "cross-site scripting", "CSRF", "buffer overflow", "RCE", "zero-day", "CVE", "OWASP"]
+    }
+  },
+
+  "xp_awards": {
+    "complete_review": 10,
+    "explore_gap": 15,
+    "scenario_response": 10,
+    "pattern_recognition": 15,
+    "prediction_node": 10,
+    "reflection_submitted": 25,
+    "lesson_complete": 40
+  }
+}

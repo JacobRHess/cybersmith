@@ -1,0 +1,156 @@
+## **1. Opening Context (300--400 words)**
+
+When most people hear "cybersecurity," they imagine clever attackers,
+dramatic breaches, or complex technical tricks. That framing is
+understandable---but it's also misleading. In real systems, most
+failures are not clever at all. They are boring, repeatable, and quietly
+predictable. They happen because software makes assumptions, and those
+assumptions turn out to be wrong.
+
+This lesson is about learning to see those assumptions.
+
+Web applications are built by people trying to solve practical problems:
+collect information, store it, retrieve it, and show it back to someone
+else. To make that work, the software constantly *trusts*
+things---sometimes intentionally, sometimes by accident. It trusts that
+users will behave in certain ways. It trusts that data will look a
+certain shape. It trusts that one part of the system will protect
+another part.
+
+Cybersecurity, at its core, is the discipline of noticing where that
+trust exists---and asking whether it's deserved.
+
+If you're new to this space, that's not a disadvantage. In fact, it's
+often an advantage. People who are new tend to ask clearer questions
+because they aren't yet used to accepting risky behavior as "just how
+things work." You don't need prior security knowledge to begin. You need
+curiosity, patience, and a willingness to slow down and think about how
+systems behave under imperfect conditions.
+
+Another important reframing: most software doesn't "break" because
+someone is malicious. It breaks because it was designed for a friendly,
+orderly world---and then deployed into a messy one. Inputs arrive late,
+malformed, unexpected, or inconsistent. Users click things out of order.
+Data shows up where it wasn't anticipated. The system keeps moving
+forward anyway.
+
+In this lesson, you're not going to learn how to break anything. You're
+going to learn how to *notice* how things break. That skill---seeing
+assumptions before they fail---is what separates someone who memorizes
+facts from someone who actually understands systems.
+
+Think of this as standing at a whiteboard with an experienced engineer,
+tracing data flows and asking, "What are we trusting here?" That
+question alone is the beginning of cybersecurity thinking.
+
+## **2. Core Mental Model: How Web Applications Handle Input**
+
+At a very high level, most web applications follow a simple pattern:
+
+**User → Application → Data Store**
+
+A person sends input (typing, clicking, submitting).\
+The application receives that input and makes decisions.\
+Some of that input is stored, compared, or retrieved from data.
+
+Here's a simple diagram you can hold in your head:
+
+> A box labeled "User" sends data through an arrow into a box labeled
+> "Application," which then sends another arrow into a box labeled "Data
+> Store."
+
+The important part isn't the boxes---it's the arrows. Every arrow is a
+*trust boundary*. Data is crossing from a place the system controls
+poorly (the user) into places it controls more tightly (application
+logic and stored data).
+
+Input is just data. It only becomes meaningful---or dangerous---when the
+application *treats it as something else*: an identity, a decision, a
+permission, or an instruction. Most assumptions live right there, at the
+moment the application decides what that data represents.
+
+## **3. Guided Thinking Questions (Socratic)**
+
+Take your time with these. There are no "right" answers.
+
+-   What is the application trusting when it accepts input from a user?
+
+-   Where does the system assume the data is well-formed or reasonable?
+
+-   Which parts of the flow rely on earlier steps having behaved
+    > correctly?
+
+-   What happens if input arrives in an order the developer didn't
+    > expect?
+
+-   Which decisions feel irreversible once they're made?
+
+Let curiosity guide you, not certainty.
+
+## **4. First Guided Exercise (Conceptual, Safe)**
+
+**Scenario: Simplified Login Flow**
+
+**Logic description (conceptual):**
+
+-   User submits a username and password.
+
+-   Application checks whether the username exists.
+
+-   If it exists, the application compares the password.
+
+-   If the comparison succeeds, the user is marked as logged in.
+
+**Your task:**
+
+-   Identify at least three assumptions this flow makes.
+
+-   Mark where validation or verification *should* occur.
+
+-   Explain why each of those points matters for trust.
+
+Focus on reasoning, not mechanics.
+
+## **5. AI Explanation & Feedback Section**
+
+If you noticed that this flow assumes users behave honestly, that data
+arrives in the expected format, or that earlier checks were done
+correctly---you're on the right track. These assumptions are extremely
+common because they simplify development and make systems easier to
+reason about *during creation*.
+
+People who abuse systems focus on these areas not because they are
+exotic, but because they are consistent. Assumptions tend to repeat
+across teams, frameworks, and generations of technology. That's why the
+same categories of failure keep resurfacing.
+
+The skill you're building isn't spotting mistakes---it's recognizing
+patterns of trust. Once you can see those, the specifics matter much
+less.
+
+## **6. Reflection Prompt (Free-Form Response)**
+
+In your own words:
+
+**If you were responsible for this application, what would you want to
+verify before trusting user input---and why?**
+
+Write freely. Focus on your reasoning. There is no grading here, only
+clarity of thought.
+
+## **7. Closing Loop & Forward Hook**
+
+You now understand that web applications don't fail randomly. They fail
+where assumptions live---especially where data crosses trust boundaries
+and quietly changes meaning.
+
+This matters because real systems are built from these same simple
+flows, layered again and again. When assumptions stack, consequences
+compound.
+
+In the next lesson, we'll look at how these assumptions begin to fail in
+practice---when systems encounter behavior they weren't designed to
+handle. We won't name the failure yet. You'll recognize it when you see
+it.
+
+That recognition is the point.

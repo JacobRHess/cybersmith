@@ -1,0 +1,49 @@
+## **Core Feature Pillars** 
+
+### **1. AI Cyber Tutor**
+
+-   Adaptive explanations
+
+-   Beginner → intermediate depth control
+
+-   "Explain it another way" support
+
+-   Never just answers --- always reasoning
+
+### **2. AI Challenge Generator**
+
+-   Web security examples (SQLi, XSS, auth flaws)
+
+-   Safe, sandboxed challenges
+
+-   Hints and graduated assistance
+
+-   Walkthroughs *after* attempts
+
+### **3. Code Security Reviewer**
+
+-   User-submitted snippets
+
+-   Vulnerability identification
+
+-   Secure alternatives
+
+-   Explanation of *why* it matters
+
+### **4. Interactive Modules**
+
+-   Learn → Practice → Review flow
+
+-   Clear objectives per module
+
+-   Reinforces mental models
+
+### **5. Gamification (Supportive, Not Juvenile)**
+
+-   XP
+
+-   Progress ladders
+
+-   Streaks
+
+-   Milestones tied to skill mastery

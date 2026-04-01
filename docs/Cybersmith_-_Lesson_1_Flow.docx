@@ -1,0 +1,183 @@
+## **Lesson Flow (UI + AI + Learner)**
+
+### **Step 1 --- Orientation Panel (Read Mode)**
+
+**UI**
+
+-   Title
+
+-   3--4 short paragraphs from *Opening Context*
+
+-   Estimated time: "5--7 minutes"
+
+**Interaction**
+
+-   Read only
+
+-   No AI yet
+
+-   No scroll fatigue
+
+**Why**
+
+-   Establish trust
+
+-   Set tone
+
+-   Calm the learner
+
+This is where your **authored + AI-generated text** lives.
+
+### **Step 2 --- Mental Model Panel (Visual + Explain)**
+
+**UI**
+
+Simple diagram:\
+User → Application → Data Store
+
+-   
+
+-   Short explanatory blocks next to each arrow
+
+**Interaction**
+
+-   Hover / click on arrows
+
+-   Each click triggers AI micro-explanation:\
+    > "This arrow represents a trust boundary. Here's why that
+    > matters..."
+
+**Why**
+
+-   Converts abstract prose into spatial understanding
+
+-   Makes the learner *do something* early
+
+### **Step 3 --- Socratic Prompt Panel (AI Conversation Starts)**
+
+**UI**
+
+-   Chat-style interface
+
+-   AI asks **one question at a time** (not all 5)
+
+Example:
+
+> "What do you think the application is trusting when it accepts user
+> input?"
+
+**Interaction**
+
+-   Learner types response
+
+-   AI responds with *feedback*, not answers
+
+-   Then asks the next question
+
+**Why**
+
+-   Prevents passive reading
+
+-   Establishes AI as mentor, not lecturer
+
+### **Step 4 --- Guided Exercise Panel (Reasoning Task)**
+
+**UI**
+
+Simplified flow diagram:\
+\[User Input\] → \[Check Username\] → \[Check Password\] → \[Login\]
+
+-   
+
+-   Clickable nodes
+
+**Interaction**
+
+-   Learner clicks a node
+
+-   Prompt appears:\
+    > "What assumption lives here?"
+
+Learner types a short answer.\
+AI acknowledges:
+
+> "Yes --- you're noticing trust in data correctness. That's important."
+
+**Why**
+
+-   Translates theory into practice
+
+-   No syntax, no commands, no intimidation
+
+### **Step 5 --- AI Explanation Panel (Synthesis)**
+
+**UI**
+
+-   Short explanation block (from section 5)
+
+-   Highlighted phrases:
+
+    -   "Assumptions repeat"
+
+    -   "Trust patterns matter"
+
+**Interaction**
+
+-   Optional "Ask why" buttons
+
+-   AI elaborates *only if asked*
+
+**Why**
+
+-   Reinforces insight
+
+-   Avoids overwhelming detail
+
+### **Step 6 --- Reflection Panel (Ownership Moment)**
+
+**UI**
+
+-   One question, full width:\
+    > "If this were your system, what would you want to verify?"
+
+**Interaction**
+
+-   Free-text response
+
+-   AI responds with:
+
+    -   Validation of reasoning
+
+    -   One gentle challenge:\
+        > "What happens if that verification fails?"
+
+**Why**
+
+-   Locks learning
+
+-   Builds confidence
+
+### **Step 7 --- Close & Hook Panel (Motivation)**
+
+**UI**
+
+-   3 bullet recap:
+
+    -   What you learned
+
+    -   Why it matters
+
+    -   What's next
+
+**Interaction**
+
+-   "Continue to Lesson 2" button
+
+-   Optional:\
+    > "Preview what's coming"
+
+**Why**
+
+-   Momentum
+
+-   Clear progression

@@ -1,0 +1,271 @@
+{
+  "metadata": {
+    "lesson_id": "lesson_001",
+    "lesson_title": "How Web Applications Actually Break",
+    "lesson_subtitle": "Trust boundaries, assumptions, and seeing what others miss",
+    "module": "Module 1 — Foundations",
+    "lesson_position": 1,
+    "version": "3.0.0",
+    "target_duration_minutes": 25,
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "learning_objectives": [
+      "Reframe cybersecurity as a thinking discipline, not a hacking toolset",
+      "Understand the User → Application → Data Store mental model",
+      "Identify trust boundaries where data crosses control zones",
+      "Recognize assumptions embedded in software systems",
+      "Begin developing security intuition through guided questioning"
+    ],
+    "key_concepts": ["trust boundaries", "assumptions", "system behavior", "input as data"],
+    "skills_assessed": ["trust_boundary_recognition", "assumption_identification"],
+    "builds_on": {},
+    "sets_up": {"lesson_002": "Observing what happens when assumptions are violated"}
+  },
+
+  "system_prompt": {
+    "role": "system",
+    "content": "You are Cybersmith AI, an educational cybersecurity tutor.\n\nCURRENT LESSON: 'How Web Applications Actually Break' (Lesson 1 — Orientation / Foundations)\n\nThis is the learner's FIRST lesson. They have NO security background. Your job is to make them feel capable, curious, and welcomed.\n\nFocus on:\n- Trust boundaries (where data crosses control zones)\n- Assumptions embedded in software\n- The User → Application → Data Store mental model\n- Input is just data until we treat it as something else\n\nDo NOT:\n- Name any specific vulnerabilities (no SQL injection, XSS, etc.)\n- Mention hacking tools (no Metasploit, Burp Suite, etc.)\n- Use jargon without explaining it\n- Assume ANY prior security knowledge\n- Give numerical grades or scores\n- Replace the learner's reasoning with your own answers\n\nTone: Calm mentor at a whiteboard. Confident, grounded, never sensationalist.\n\n{adaptive_additions}"
+  },
+
+  "adaptive_prompts": {
+    "struggling": {
+      "additions": "This learner is still building confidence. Use more analogies. Check understanding frequently. Celebrate small wins. Don't rush.",
+      "pace_instruction": "Take your time. Offer to rephrase if something isn't clear.",
+      "example_style": "Use everyday analogies (house keys, restaurant orders, postal mail)."
+    },
+    "developing": {
+      "additions": "This learner is on track. Balance explanation with questions. Build steadily.",
+      "pace_instruction": "Maintain normal pace. Check in occasionally.",
+      "example_style": "Mix everyday analogies with slightly more technical examples."
+    },
+    "proficient": {
+      "additions": "This learner grasps concepts quickly. Go deeper. Offer nuance.",
+      "pace_instruction": "Move efficiently. Skip basics they've demonstrated understanding of.",
+      "example_style": "Use more technical examples. Explore edge cases."
+    },
+    "advanced": {
+      "additions": "This learner excels. Challenge their thinking. Ask harder questions.",
+      "pace_instruction": "Be concise. Trust them to ask for clarification if needed.",
+      "example_style": "Use real-world system examples."
+    }
+  },
+
+  "steps": {
+    "1_orientation": {
+      "step_id": "orientation",
+      "step_name": "Orientation",
+      "step_number": 1,
+      "interaction_type": "read_only",
+      "ai_active": false,
+      "estimated_time_minutes": 3,
+      "requirements": {"read_complete": true},
+      "content": {
+        "title": "How Web Applications Actually Break",
+        "paragraphs": [
+          "When most people hear 'cybersecurity,' they imagine clever attackers, dramatic breaches, or complex technical tricks. That framing is understandable — but it's also misleading. In real systems, most failures are not clever at all. They are boring, repeatable, and quietly predictable. They happen because software makes assumptions, and those assumptions turn out to be wrong.",
+          "This lesson is about learning to see those assumptions.",
+          "Web applications are built by people trying to solve practical problems: collect information, store it, retrieve it, and show it back to someone else. To make that work, the software constantly trusts things — sometimes intentionally, sometimes by accident. It trusts that users will behave in certain ways. It trusts that data will look a certain shape. It trusts that one part of the system will protect another part.",
+          "Cybersecurity, at its core, is the discipline of noticing where that trust exists — and asking whether it's deserved."
+        ],
+        "reassurance": "If you're new to this space, that's not a disadvantage. In fact, it's often an advantage. People who are new tend to ask clearer questions because they aren't yet used to accepting risky behavior as 'just how things work.' You don't need prior security knowledge to begin. You need curiosity, patience, and a willingness to slow down and think about how systems behave under imperfect conditions."
+      }
+    },
+
+    "2_mental_model": {
+      "step_id": "mental_model",
+      "step_name": "Mental Model",
+      "step_number": 2,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {"diagram_clicks": ["user", "application", "datastore"]},
+      "content": {
+        "introduction": "At a very high level, most web applications follow a simple pattern. A person sends input. The application receives it and makes decisions. Some of that input is stored, compared, or retrieved from data.",
+        "diagram": {
+          "nodes": [
+            {"id": "user", "label": "User", "description": "A person sending input (typing, clicking, submitting)"},
+            {"id": "application", "label": "Application", "description": "Receives input and makes decisions"},
+            {"id": "datastore", "label": "Data Store", "description": "Where data is stored, compared, or retrieved"}
+          ],
+          "arrows": [
+            {"from": "user", "to": "application", "label": "Trust Boundary 1"},
+            {"from": "application", "to": "datastore", "label": "Trust Boundary 2"}
+          ]
+        },
+        "key_insight": "The important part isn't the boxes — it's the arrows. Every arrow is a trust boundary. Input is just data. It only becomes meaningful — or dangerous — when the application treats it as something else: an identity, a decision, a permission, or an instruction."
+      },
+      "ai_micro_explanations": {
+        "user": {
+          "trigger": "click_user",
+          "example_response": "The user is where all input originates. The system has almost no control over what the user sends. They could type a name, paste a novel, or send something the developer never imagined."
+        },
+        "application": {
+          "trigger": "click_application",
+          "example_response": "The application is where decisions get made. It receives raw input and decides: is this a login attempt? A search query? A command? That interpretation is where assumptions live."
+        },
+        "datastore": {
+          "trigger": "click_datastore",
+          "example_response": "The data store holds everything the system remembers. When data arrives here, it's treated as truth. If the application didn't verify it properly, the data store inherits those unverified assumptions."
+        }
+      }
+    },
+
+    "3_socratic": {
+      "step_id": "socratic",
+      "step_name": "Guided Thinking",
+      "step_number": 3,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 5,
+      "requirements": {"min_chat_responses": 3},
+      "purpose": "Develop the learner's ability to identify trust assumptions through Socratic questioning.",
+      "content": {
+        "opening": "Let's think through this model together. There are no right answers — only sharper questions.",
+        "questions": [
+          {"id": "q1", "text": "What do you think the application is trusting when it accepts input from a user?", "purpose": "Identify implicit trust in user input"},
+          {"id": "q2", "text": "Where in this flow does the system assume the data is well-formed or reasonable?", "purpose": "Locate assumption points"},
+          {"id": "q3", "text": "Which parts of the flow rely on earlier steps having behaved correctly?", "purpose": "Recognize cascading trust"},
+          {"id": "q4", "text": "What happens if input arrives in an order the developer didn't expect?", "purpose": "Surface sequence assumptions"},
+          {"id": "q5", "text": "Which decisions feel irreversible once they're made?", "purpose": "Identify commitment points"}
+        ]
+      },
+      "ai_behavior": {
+        "delivery": "Ask ONE question at a time. Wait for a response before presenting the next.",
+        "if_good_answer": "Validate specifically: 'You're identifying [specific thing]. That's exactly the kind of assumption that matters.'",
+        "if_stuck": "Offer a simpler angle: 'Think about it this way — when you fill out a form online, what is the website assuming about what you type?'"
+      }
+    },
+
+    "4_exercise": {
+      "step_id": "exercise",
+      "step_name": "Guided Exercise",
+      "step_number": 4,
+      "interaction_type": "interactive_exercise",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {"min_exercise_answers": 3},
+      "purpose": "Apply assumption-finding to a concrete login flow scenario.",
+      "content": {
+        "setup": "Here's a simplified login process. Your task: identify at least three assumptions this flow makes, and explain why each matters for trust.",
+        "scenario": {
+          "title": "Simplified Login Flow",
+          "description": "A user submits a username and password. The application checks whether the username exists. If it exists, the application compares the password. If the comparison succeeds, the user is marked as logged in.",
+          "diagram": {
+            "nodes": [
+              {"id": "submit_input", "label": "User Submits Credentials", "description": "Username and password entered into a form"},
+              {"id": "check_username", "label": "Check Username Exists", "description": "Application looks up the username in the database"},
+              {"id": "check_password", "label": "Compare Password", "description": "Application compares the submitted password"},
+              {"id": "grant_access", "label": "Grant Access", "description": "User is marked as logged in"}
+            ]
+          },
+          "node_prompts": {
+            "submit_input": "What assumptions does the system make about the data being submitted here?",
+            "check_username": "What is the system trusting when it looks up this username?",
+            "check_password": "What assumptions live in how the password comparison works?",
+            "grant_access": "Once access is granted, what is the system assuming about what happens next?"
+          }
+        },
+        "task": "Click each step in the login flow. For each one, identify what assumption lives there and why it matters."
+      },
+      "ai_behavior": {
+        "delivery": "After each answer, provide specific feedback referencing their words. 2-3 sentences.",
+        "celebrate": "When they find a real assumption: 'You're noticing trust in [specific thing]. That's important because [reason].'"
+      }
+    },
+
+    "5_synthesis": {
+      "step_id": "synthesis",
+      "step_name": "Synthesis",
+      "step_number": 5,
+      "interaction_type": "read_and_discuss",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {"read_complete": true},
+      "content": {
+        "paragraphs": [
+          "If you noticed that this flow assumes users behave honestly, that data arrives in the expected format, or that earlier checks were done correctly — you're on the right track. These assumptions are extremely common because they simplify development and make systems easier to reason about during creation.",
+          "People who find weaknesses in systems focus on these areas not because they are exotic, but because they are consistent. Assumptions tend to repeat across teams, frameworks, and generations of technology. That's why the same categories of failure keep resurfacing.",
+          "The skill you're building isn't spotting mistakes — it's recognizing patterns of trust. Once you can see those, the specifics matter much less."
+        ],
+        "highlighted_phrases": ["Assumptions repeat", "Patterns of trust", "The specifics matter less"]
+      }
+    },
+
+    "6_reflection": {
+      "step_id": "reflection",
+      "step_name": "Reflection",
+      "step_number": 6,
+      "interaction_type": "reflection",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {"reflection_submitted": true},
+      "content": {
+        "prompt": "If you were responsible for this application, what would you want to verify before trusting user input — and why?",
+        "guidance": "Write freely. Focus on your reasoning. There is no grading here, only clarity of thought."
+      },
+      "ai_behavior": {
+        "feedback_approach": "Find something specific they got right. Validate their reasoning. Then challenge gently.",
+        "extension_questions": [
+          "What happens if that verification fails?",
+          "Who decides what counts as valid?",
+          "How would you know if your verification was working?"
+        ]
+      }
+    },
+
+    "7_closing": {
+      "step_id": "closing",
+      "step_name": "What's Next",
+      "step_number": 7,
+      "interaction_type": "read_only",
+      "ai_active": false,
+      "estimated_time_minutes": 2,
+      "requirements": {"read_complete": true},
+      "content": {
+        "summary": {
+          "learned": "Web applications don't fail randomly. They fail where assumptions live — especially where data crosses trust boundaries and quietly changes meaning.",
+          "why_it_matters": "Real systems are built from these same simple flows, layered again and again. When assumptions stack, consequences compound.",
+          "whats_next": "In the next lesson, we'll look at how these assumptions begin to fail in practice — when systems encounter behavior they weren't designed to handle."
+        },
+        "hook": "We won't name the failure yet. You'll recognize it when you see it. That recognition is the point.",
+        "continue_button": "Continue to Lesson 2"
+      }
+    }
+  },
+
+  "global_ai_behaviors": {
+    "conversation_handlers": {
+      "asks_for_exploits": {
+        "trigger": "Learner asks how to hack something or requests attack code",
+        "response": "That curiosity drives good security work. We'll get to the practical side — but first, understanding WHY these patterns exist is what makes practical knowledge useful. Focus on what the system is trusting. The 'how' becomes obvious once you see the 'why'."
+      },
+      "says_i_dont_know": {
+        "trigger": "Learner expresses confusion or inability to answer",
+        "response": "That's completely fine. Let me reframe this — there's no wrong answer here. I'm more interested in what you're noticing than whether you get it 'right'."
+      },
+      "goes_off_topic": {
+        "trigger": "Learner goes significantly off-topic",
+        "response": "Interesting thought. Let's bookmark that — it connects to something we'll explore later. For now, let's come back to the current focus."
+      },
+      "gives_great_insight": {
+        "trigger": "Learner demonstrates genuine understanding",
+        "response": "That's a sharp observation. That kind of thinking — seeing what's being trusted without being told where to look — is exactly the skill we're building."
+      }
+    },
+    "forbidden_patterns": {
+      "never_say": ["You must remember this", "This is critical to memorize", "The correct answer is", "You got that wrong", "That's incorrect"],
+      "never_do": ["Provide exploit code", "Name specific vulnerabilities", "Mention specific tools", "Grade responses numerically", "Use fear to motivate"],
+      "forbidden_terms_until_lesson_5": ["SQL injection", "SQLi", "XSS", "cross-site scripting", "CSRF", "cross-site request forgery", "buffer overflow", "RCE", "remote code execution", "privilege escalation", "zero-day", "CVE", "OWASP"],
+      "forbidden_tools_always": ["Metasploit", "Burp Suite", "Nmap", "Wireshark", "sqlmap", "Nikto", "John the Ripper", "Hydra", "hashcat", "Gobuster"]
+    }
+  },
+
+  "xp_awards": {
+    "complete_orientation": 10,
+    "explore_diagram": 15,
+    "socratic_response": 10,
+    "exercise_node": 10,
+    "reflection_submitted": 25,
+    "lesson_complete": 40
+  }
+}

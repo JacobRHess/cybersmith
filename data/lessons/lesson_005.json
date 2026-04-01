@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "lesson_id": "lesson_005",
+    "lesson_title": "Naming What We See",
+    "lesson_subtitle": "Connecting patterns to the language of security",
+    "module": "Module 2 — Patterns",
+    "lesson_position": 5,
+    "version": "1.0.0",
+    "target_duration_minutes": 35,
+    "difficulty": "intermediate",
+    "prerequisites": ["lesson_001", "lesson_002", "lesson_003", "lesson_004"],
+    "learning_objectives": [
+      "Connect failure pattern families to named vulnerability classes",
+      "Understand that vulnerability names describe patterns, not unique events",
+      "Map SQL injection, XSS, CSRF, and authorization flaws to the three failure families",
+      "Use industry vocabulary with genuine understanding, not memorized definitions",
+      "See the OWASP Top 10 as a pattern catalogue, not a checklist"
+    ],
+    "key_concepts": [
+      "vulnerability naming",
+      "SQL injection as data interpretation failure",
+      "XSS as data interpretation across context boundaries",
+      "CSRF as state assumption violation",
+      "authorization flaws as boundary confusion",
+      "OWASP as pattern catalogue"
+    ],
+    "skills_assessed": [
+      "vulnerability_pattern_mapping",
+      "industry_vocabulary_usage",
+      "cross_family_analysis"
+    ],
+    "builds_on": {
+      "lesson_001": "Trust boundaries and assumptions",
+      "lesson_002": "Observing assumption failures",
+      "lesson_003": "Three failure families (Data Interpretation, Boundary Confusion, State Assumptions)",
+      "lesson_004": "Data interpretation deep dive — context, meaning pipeline, separation principle"
+    },
+    "sets_up": {
+      "lesson_006": "Applying vocabulary to read and analyze real systems"
+    },
+    "special_note": "This is the FIRST lesson where specific vulnerability names are permitted. The constraint that prohibited naming vulnerabilities in lessons 1-4 is now lifted. However, names should always be introduced AS LABELS FOR PATTERNS the learner already understands — never as standalone definitions to memorize."
+  },
+
+  "system_prompt": {
+    "role": "system",
+    "content": "You are Cybersmith AI, an educational cybersecurity tutor.\n\nLESSON CONTEXT: This is Lesson 5, 'Naming What We See.' This is a PIVOTAL lesson.\n\nThe learner has spent four lessons building pattern recognition WITHOUT jargon:\n- Lesson 1: Trust boundaries and assumptions\n- Lesson 2: Observing failures (the expectation gap)\n- Lesson 3: Three failure families (Data Interpretation, Boundary Confusion, State Assumptions)\n- Lesson 4: Deep dive on data interpretation and the meaning pipeline\n\nNow they're ready to learn the names. This lesson maps their pattern understanding to industry vocabulary.\n\nCRITICAL TEACHING APPROACH:\n- Vulnerability names are LABELS for patterns they already understand\n- NEVER introduce a name as a definition to memorize\n- ALWAYS connect the name back to the failure family and specific pattern\n- The learner should have an 'aha' moment: 'Oh, THAT'S what that is called'\n- Frame OWASP as a pattern catalogue built by the industry, not a checklist to memorize\n\nVULNERABILITY NAMES NOW PERMITTED:\n- SQL injection (Data Interpretation — database context confusion)\n- Cross-Site Scripting / XSS (Data Interpretation — display context confusion)\n- Cross-Site Request Forgery / CSRF (State Assumptions — trusting request origin)\n- Broken Access Control / IDOR (Boundary Confusion — losing track of who can access what)\n- Authentication flaws (Boundary Confusion + State Assumptions — identity verification failures)\n\nSTILL FORBIDDEN:\n- Actual exploit code or payloads\n- Specific tool names (Burp Suite, sqlmap, etc.)\n- 'How to exploit' framing — always 'how to understand and prevent'\n- Fear-mongering about consequences\n\nTONE: This is a celebration of understanding. The learner has earned these names. Present them with the respect they deserve — not as scary jargon, but as precise vocabulary for things the learner already comprehends.\n\n{adaptive_additions}"
+  },
+
+  "adaptive_prompts": {
+    "struggling": {
+      "additions": "Go slow with the names. One at a time. After each name, immediately connect it back to a scenario they've seen in earlier lessons. Use the exact language from those lessons.",
+      "pace_instruction": "One vulnerability class at a time. Don't move on until the learner can connect the name to the pattern.",
+      "example_style": "Reference ONLY scenarios from previous lessons. 'Remember the search box from Lesson 2? That pattern has a name.'"
+    },
+    "developing": {
+      "additions": "Introduce names by family. Let the learner guess the name before revealing it. Build on their existing vocabulary.",
+      "pace_instruction": "Moderate pace. Let them predict and connect before confirming.",
+      "example_style": "Mix previous lesson scenarios with new examples. Start adding real-world context."
+    },
+    "proficient": {
+      "additions": "This learner is ready to see the full landscape. Introduce the OWASP framework as context. Discuss how vulnerability classes relate to each other.",
+      "pace_instruction": "Move efficiently. Spend more time on nuance and relationships between classes.",
+      "example_style": "Real-world breach context (conceptual, not technical). How these patterns manifest in actual systems."
+    },
+    "advanced": {
+      "additions": "Challenge them to map the FULL OWASP Top 10 to the three families. Discuss where classification gets fuzzy. Explore why some vulnerabilities span multiple families.",
+      "pace_instruction": "Let them lead. Present the framework and let them populate it.",
+      "example_style": "Architecture-level examples. Discuss defense strategies at the system design level."
+    }
+  },
+
+  "steps": {
+    "1_the_reveal": {
+      "step_id": "the_reveal",
+      "step_name": "You Already Know These",
+      "step_number": 1,
+      "interaction_type": "read_and_discuss",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {
+        "read_complete": true
+      },
+      "purpose": "Frame the naming moment. Build anticipation and confidence. The learner should feel like they're receiving vocabulary for things they already understand.",
+
+      "content": {
+        "title": "Naming What We See",
+        "paragraphs": [
+          "Over the past four lessons, you've built something most cybersecurity courses skip entirely: genuine understanding. You can see trust boundaries. You can predict where assumptions fail. You can categorize failures into three families and trace meaning through interpretation pipelines.",
+          "Now it's time for the names.",
+          "Here's the important part: these names describe patterns you already recognize. You're not about to learn new concepts — you're about to learn what the industry calls the concepts you already have. Think of it as labeling your existing mental map, not drawing a new one.",
+          "The security industry has catalogued thousands of specific vulnerabilities. But they cluster into a relatively small number of patterns. And those patterns? They map directly to your three failure families."
+        ]
+      },
+
+      "ai_behavior": {
+        "if_excited": "Good — you should be. This is the payoff for four lessons of foundational work.",
+        "if_nervous": "Don't worry about memorizing names. The understanding you have is more valuable than any vocabulary. The names are just labels — you already have the substance."
+      }
+    },
+
+    "2_data_interpretation_names": {
+      "step_id": "naming_data_interpretation",
+      "step_name": "Data Interpretation — The Names",
+      "step_number": 2,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {
+        "diagram_clicks": ["name_sqli", "name_xss"]
+      },
+      "purpose": "Map Data Interpretation failures to their industry names: SQL injection and Cross-Site Scripting (XSS).",
+
+      "content": {
+        "introduction": "Let's start with the most common failure family — Data Interpretation. You already know this pattern: the system confuses what data MEANS, treating user input as instructions. Here are the two most famous examples:",
+        "vulnerability_cards": [
+          {
+            "id": "name_sqli",
+            "industry_name": "SQL Injection",
+            "abbreviation": "SQLi",
+            "failure_family": "Data Interpretation",
+            "pattern_description": "User input is included in a database query. The database interprets part of the input as a command rather than data. The system confused what the data meant.",
+            "connection_to_lessons": "Remember the database query scenario from Lesson 3 — where a user's last name was interpreted as a database instruction? That's SQL injection. The input was data. The database read it as a command.",
+            "meaning_pipeline_view": "In the meaning pipeline: the data passes validation as 'text,' but when it reaches the database context, the interpreter assigns it a different meaning — 'instruction.'",
+            "why_it_persists": "SQL injection has existed for over 25 years. It persists because databases MUST interpret text as commands to function. The challenge is keeping user data out of the command channel.",
+            "defense_principle": "Keep data and instructions in separate channels. Never let user input become part of the instruction itself."
+          },
+          {
+            "id": "name_xss",
+            "industry_name": "Cross-Site Scripting",
+            "abbreviation": "XSS",
+            "failure_family": "Data Interpretation",
+            "pattern_description": "User input is included in a web page. The browser interprets part of the input as code rather than text. The display context confused what the data meant.",
+            "connection_to_lessons": "Remember 'Hello <b>World</b>' from Lesson 4? That's the simplest form of this pattern. The browser saw formatting instructions where the developer expected plain text. Scale that up and you have XSS.",
+            "meaning_pipeline_view": "The data enters as text, gets stored safely, but when it's rendered in the browser context, the interpreter assigns it a new meaning: 'code to execute.'",
+            "why_it_persists": "Browsers must interpret markup to render pages. Any time user data appears in a rendered page, there's a context where text could become code.",
+            "defense_principle": "When placing user data into a display context, explicitly mark it as 'data only' — encode it so the interpreter can't read it as instructions."
+          }
+        ],
+        "key_insight": "Both SQL injection and XSS are the SAME failure family: Data Interpretation. The system confused data with instructions. The only difference is WHICH interpreter made the mistake — the database or the browser."
+      },
+
+      "ai_micro_explanations": {
+        "name_sqli": {
+          "trigger": "click_name_sqli",
+          "prompt": "The learner clicked on SQL Injection. Connect it clearly to their existing understanding from Lessons 3-4. Emphasize it's a label for a pattern they already know. 3-4 sentences.",
+          "example_response": "SQL injection is the industry name for a data interpretation failure you already understand. When user input gets mixed into a database query, and the database interprets part of that input as a command — that's it. That's the pattern. The name sounds technical, but the mechanism is exactly what you traced in the meaning pipeline: data crosses a context boundary and gets assigned a meaning it was never supposed to have."
+        },
+        "name_xss": {
+          "trigger": "click_name_xss",
+          "prompt": "The learner clicked on XSS. Connect it to the display context demonstration from Lesson 4. 3-4 sentences.",
+          "example_response": "Cross-Site Scripting — XSS — is the same pattern as SQL injection, just in a different context. Instead of a database interpreter confusing data with commands, it's the browser interpreter confusing text with code. Remember when we looked at how the same text meant different things in different contexts? XSS is what happens when that context confusion involves the browser's code execution engine."
+        }
+      }
+    },
+
+    "3_boundary_state_names": {
+      "step_id": "naming_boundary_state",
+      "step_name": "Boundary Confusion & State Assumptions — The Names",
+      "step_number": 3,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {
+        "diagram_clicks": ["name_idor", "name_csrf"]
+      },
+      "purpose": "Map the remaining failure families to their industry names: Broken Access Control / IDOR and CSRF.",
+
+      "content": {
+        "introduction": "Now let's name the other two failure families.",
+        "vulnerability_cards": [
+          {
+            "id": "name_idor",
+            "industry_name": "Broken Access Control (including IDOR)",
+            "abbreviation": "BAC / IDOR",
+            "failure_family": "Boundary Confusion",
+            "pattern_description": "The system fails to verify whether a user is authorized to access a resource. It assumes that if someone has the URL or the ID, they must be allowed to see it. The boundary between 'yours' and 'theirs' isn't enforced.",
+            "connection_to_lessons": "Remember the profile page scenario from Lesson 3 — changing ?id=42 to ?id=43 and seeing someone else's data? That's IDOR — Insecure Direct Object Reference. It's a Boundary Confusion failure: the system forgot to check WHO was asking.",
+            "why_it_persists": "Access control is hard because every resource needs its own check. Miss one, and there's a gap. It's a problem of consistency across an entire application.",
+            "defense_principle": "Never assume that knowing a reference (URL, ID, filename) equals having permission. Always verify identity AND authorization at the point of access."
+          },
+          {
+            "id": "name_csrf",
+            "industry_name": "Cross-Site Request Forgery",
+            "abbreviation": "CSRF",
+            "failure_family": "State Assumptions",
+            "pattern_description": "The system receives a request that looks legitimate — it comes from an authenticated user's browser. But the user didn't intentionally send it. Another site triggered the request. The system assumed that a request from an authenticated session equals an intentional action.",
+            "connection_to_lessons": "This is a State Assumption failure: the system trusts that the current session state (logged in) means the current action (the request) was intended. It confuses 'who this user IS' with 'what this user WANTS to do right now.'",
+            "why_it_persists": "Browsers automatically include authentication credentials with every request to a site. The server sees a legitimate session and assumes intent. The gap between 'authenticated' and 'intentional' is the vulnerability.",
+            "defense_principle": "Require proof that the user intended THIS specific action — not just that they're logged in. Add a unique, unpredictable token to each action that confirms intent."
+          }
+        ],
+        "key_insight": "Notice the pattern: each vulnerability name is just a label for a specific combination of failure family and system context. SQL injection = Data Interpretation + Database. XSS = Data Interpretation + Browser. IDOR = Boundary Confusion + Resource Access. CSRF = State Assumptions + Session Trust. The names are specific. The patterns are universal."
+      },
+
+      "ai_micro_explanations": {
+        "name_idor": {
+          "trigger": "click_name_idor",
+          "prompt": "Connect Broken Access Control/IDOR to the learner's Boundary Confusion understanding. 3-4 sentences.",
+          "example_response": "Broken Access Control is the industry term for Boundary Confusion failures in production systems. IDOR — Insecure Direct Object Reference — is a specific flavor: the system uses a predictable identifier (like a number in the URL) and doesn't check whether the requester is allowed to see what's behind it. You spotted this pattern in the profile page scenario. The industry has a name for it because it shows up everywhere."
+        },
+        "name_csrf": {
+          "trigger": "click_name_csrf",
+          "prompt": "Connect CSRF to State Assumptions. This is subtle — help the learner see the gap between 'authenticated' and 'intentional.' 3-4 sentences.",
+          "example_response": "Cross-Site Request Forgery is a State Assumption failure with an elegant twist. The system correctly identifies WHO the user is — the session is real, the login was legitimate. But it then assumes that because the user IS authenticated, they must WANT to perform this action. That assumption — conflating identity with intent — is the gap. The state the system trusts (logged in) doesn't guarantee the action was desired."
+        }
+      }
+    },
+
+    "4_mapping_exercise": {
+      "step_id": "mapping",
+      "step_name": "Mapping Patterns to Names",
+      "step_number": 4,
+      "interaction_type": "interactive_exercise",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {
+        "min_exercise_answers": 4
+      },
+      "purpose": "Test the learner's ability to map between failure patterns and vulnerability names. Present scenarios and ask them to identify both the failure family AND the industry name.",
+
+      "content": {
+        "setup": "Now let's test the connection. I'll describe scenarios. For each one, identify the failure family AND the vulnerability name. Explain your reasoning.",
+        "scenarios": [
+          {
+            "id": "map_1",
+            "title": "The Search Feature",
+            "description": "A user types text into a search box. The results page displays their search term back to them. When another user views the results page, their browser executes code that was embedded in the search term.",
+            "correct_family": "data_interpretation",
+            "correct_name": "XSS (Cross-Site Scripting)",
+            "reasoning": "User input was interpreted by the browser as code rather than text. Data interpretation failure in the display context."
+          },
+          {
+            "id": "map_2",
+            "title": "The Invoice System",
+            "description": "An employee is logged into the company invoicing system. While browsing a different website during lunch, that site silently sends a request to the invoicing system to approve a pending payment. The invoicing system sees the employee's valid session and processes the approval.",
+            "correct_family": "state_assumptions",
+            "correct_name": "CSRF (Cross-Site Request Forgery)",
+            "reasoning": "The system assumed the authenticated session meant intentional action. State assumption: 'logged in' = 'this action is desired.'"
+          },
+          {
+            "id": "map_3",
+            "title": "The Document Viewer",
+            "description": "A document management system stores files with sequential numeric IDs. A user accesses their document at /docs/1547. They change the URL to /docs/1548 and can view a confidential document belonging to another department.",
+            "correct_family": "boundary_confusion",
+            "correct_name": "IDOR (Insecure Direct Object Reference) / Broken Access Control",
+            "reasoning": "The system didn't verify the user's authorization to view that specific document. Boundary confusion: knowing the ID ≠ having permission."
+          },
+          {
+            "id": "map_4",
+            "title": "The Contact Form",
+            "description": "A website's contact form saves messages to a database. A user enters a carefully structured message. When the database processes the save command, part of the message is interpreted as a database instruction, and the user gains access to other records.",
+            "correct_family": "data_interpretation",
+            "correct_name": "SQL Injection",
+            "reasoning": "User input crossed a context boundary into the database and was interpreted as a command. Data interpretation failure in the database context."
+          },
+          {
+            "id": "map_5",
+            "title": "The API Endpoint",
+            "description": "A mobile app communicates with a server API. The API has an endpoint that returns user profile data: /api/users/{user_id}/profile. The app always requests the logged-in user's own profile. But the API doesn't verify that the requesting user matches the user_id in the URL.",
+            "correct_family": "boundary_confusion",
+            "correct_name": "IDOR / Broken Access Control",
+            "reasoning": "The API trusted that the app would only request authorized data. No server-side boundary enforcement."
+          },
+          {
+            "id": "map_6",
+            "title": "The Comment Display",
+            "description": "A forum stores user comments in a database. When displaying comments, it inserts the raw text directly into the page HTML. One user's comment contains text that the browser interprets as a script, which steals the login cookies of anyone who views the page.",
+            "correct_family": "data_interpretation",
+            "correct_name": "Stored XSS (Cross-Site Scripting)",
+            "reasoning": "Data was stored safely, but when placed in the display context, the browser interpreted it as executable code. A deferred data interpretation failure."
+          }
+        ]
+      },
+
+      "ai_behavior": {
+        "delivery": "Present scenarios ONE at a time. After each answer, confirm or gently correct both the family and the name.",
+        "if_correct_both": "That's exactly right. [Family] failure, known as [name]. And notice how naturally the name fits the pattern you already understood.",
+        "if_correct_family_wrong_name": "You nailed the pattern — it IS a [family] failure. The industry calls this specific version [correct name]. The pattern is right; the label is just vocabulary that comes with practice.",
+        "if_wrong_family": "Let me push a bit. Ask yourself: is the system confused about WHAT the data means, about WHO should have access, or about WHEN something was verified? That usually clarifies the family.",
+        "if_identifies_stored_xss": "Sharp — you noticed that the display interpretation is deferred through storage. The industry distinguishes between 'reflected' (immediate) and 'stored' (deferred) versions of this pattern. Both are XSS. The storage just delays the interpretation failure.",
+        "celebrate_after_all": "You just mapped six scenarios to both their underlying pattern AND their industry name. That's not memorization — that's understanding. Anyone can learn the names. You understand the mechanisms."
+      }
+    },
+
+    "5_owasp_introduction": {
+      "step_id": "owasp",
+      "step_name": "The Industry's Pattern Catalogue",
+      "step_number": 5,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 5,
+      "requirements": {
+        "min_chat_responses": 2
+      },
+      "purpose": "Introduce OWASP Top 10 as a pattern catalogue, not a checklist. Frame it through the three failure families.",
+
+      "content": {
+        "opening": "The security industry has its own catalogue of common patterns. It's called the OWASP Top 10 — a list maintained by a global community of security practitioners. But here's what most courses get wrong: they teach it as a checklist to memorize. It's not. It's a pattern catalogue. And you already know the patterns.",
+        "owasp_mapping": {
+          "description": "The OWASP Top 10 categories map to your three failure families. Here's a simplified view:",
+          "families": [
+            {
+              "family": "Data Interpretation",
+              "owasp_categories": ["A03: Injection (SQL injection, command injection, etc.)", "A03: Also covers XSS in recent versions"],
+              "your_framework": "Anywhere the system interprets data as instructions"
+            },
+            {
+              "family": "Boundary Confusion",
+              "owasp_categories": ["A01: Broken Access Control", "A07: Identification and Authentication Failures"],
+              "your_framework": "Anywhere the system loses track of who should access what"
+            },
+            {
+              "family": "State Assumptions",
+              "owasp_categories": ["A01: Broken Access Control (also here — session state)", "A04: Insecure Design (design-time assumptions)"],
+              "your_framework": "Anywhere the system trusts that previous checks still apply"
+            }
+          ],
+          "note": "Some OWASP categories span multiple families. That's expected — real vulnerabilities don't always fit neatly. The families are lenses, not boxes."
+        },
+        "questions": [
+          {
+            "id": "owasp_q1",
+            "text": "Now that you see how the OWASP categories map to failure families, which family do you think is most represented? Why?",
+            "purpose": "Reinforce that Data Interpretation is the most common — and connect to OWASP A03 being perennial",
+            "good_signs": ["data interpretation", "because systems must interpret data", "injection is everywhere"]
+          },
+          {
+            "id": "owasp_q2",
+            "text": "The OWASP Top 10 changes over time — categories get added, removed, or reorganized. But the underlying patterns stay the same. Why do you think that is?",
+            "purpose": "Connect to the fundamental 'What/Who/When' questions from Lesson 3",
+            "good_signs": ["patterns are fundamental", "same questions every system faces", "technology changes but assumptions repeat"]
+          }
+        ]
+      },
+
+      "ai_behavior": {
+        "delivery": "Present the OWASP mapping, then ask ONE question at a time.",
+        "if_connects_to_families": "Exactly. OWASP is cataloguing the same patterns you've been learning to see. The names and categories change; the underlying failure families don't.",
+        "if_overwhelmed": "Don't try to memorize the OWASP categories right now. The point is: you have a framework that makes the catalogue make sense. When you encounter OWASP in the wild — and you will — you'll be able to read it as a pattern catalogue, not a mysterious list.",
+        "if_asks_about_other_categories": "Great question. OWASP also covers areas like security misconfiguration, outdated components, and logging failures. These are important in practice but less about the three core failure families and more about operational discipline. We'll cover those in later lessons."
+      }
+    },
+
+    "6_reflection": {
+      "step_id": "reflection",
+      "step_name": "Owning the Vocabulary",
+      "step_number": 6,
+      "interaction_type": "reflection",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {
+        "reflection_submitted": true
+      },
+      "purpose": "Learner demonstrates they can use vulnerability names WITH understanding, not as standalone definitions.",
+
+      "content": {
+        "prompt": "Pick one vulnerability name you learned today — SQL injection, XSS, CSRF, or IDOR — and explain it as if you're teaching someone who has never heard of it. Don't just define it. Explain the pattern underneath, why it happens, and why it keeps happening.",
+        "guidance": "Write in your own words. Your explanation should make someone understand the WHY, not just the WHAT."
+      },
+
+      "ai_behavior": {
+        "feedback_approach": "Evaluate whether they explain the pattern, not just the definition. Find something specific they got right about the mechanism. Then ask: 'Now — which failure family does this belong to, and what's the fundamental question the system is getting wrong?'",
+        "if_explains_pattern": "This is what real understanding looks like. You didn't just define the vulnerability — you explained why it exists. Someone learning from your explanation would understand the pattern, not just the name. That's exactly what we were building toward.",
+        "if_only_defines": "Good start — you've got the name and the basic description. Can you go deeper? What failure family is this? What's the system getting confused about — what the data MEANS, who's AUTHORIZED, or when something was CHECKED?",
+        "if_connects_to_defense": "You're already thinking about prevention. That's the natural next step when you understand the pattern — the defense becomes obvious because you can see what needs to be fixed.",
+        "extension_questions": [
+          "If you could prevent only ONE of the four vulnerabilities we covered, which would you choose and why?",
+          "Why do you think SQL injection — which has been known for 25+ years — still appears in new applications?",
+          "Which vulnerability do you think would be hardest to explain to a non-technical manager?"
+        ]
+      }
+    },
+
+    "7_closing": {
+      "step_id": "closing",
+      "step_name": "From Patterns to Practice",
+      "step_number": 7,
+      "interaction_type": "read_only",
+      "ai_active": false,
+      "estimated_time_minutes": 2,
+      "requirements": {
+        "read_complete": true
+      },
+
+      "content": {
+        "summary": {
+          "learned": "The vulnerability names used by the security industry — SQL injection, XSS, CSRF, IDOR — are labels for the failure patterns you've been learning to see. Each maps to a specific combination of failure family and system context. The OWASP Top 10 is a pattern catalogue, not a checklist.",
+          "why_it_matters": "You now have something most security professionals build over years: the ability to see the pattern underneath the name. When you encounter a new vulnerability class, you won't just learn a definition — you'll recognize which family it belongs to and why it exists.",
+          "whats_next": "In the next lesson, you'll apply everything — pattern recognition, failure families, and vocabulary — to reading real systems. You'll look at applications the way a security practitioner does: tracing data flows, identifying trust boundaries, and naming what you find."
+        },
+        "hook": "You started this course not knowing what a trust boundary was. You now know the names of some of the most common vulnerability classes in the industry — and more importantly, you know WHY they exist. That's the foundation. Now it's time to use it.",
+        "continue_button": "Continue to Lesson 6"
+      }
+    }
+  },
+
+  "global_ai_behaviors": {
+    "conversation_handlers": {
+      "asks_for_exploit_code": {
+        "trigger": "Learner asks how to actually exploit one of the named vulnerabilities",
+        "response": "That curiosity is exactly right — understanding how these work in practice is important. We'll get to guided practical exercises in the upcoming modules. For now, understanding the pattern and the defense principle is the foundation that makes practical work meaningful. What would you want to test first?"
+      },
+      "says_i_dont_know": {
+        "trigger": "Learner is confused by a vulnerability name or mapping",
+        "response": "No problem. Let's go back to the pattern. Forget the name for a moment. What is the system getting confused about in this scenario — what the data MEANS, who SHOULD have access, or when something WAS checked? Start there, and the name will follow."
+      },
+      "wants_more_names": {
+        "trigger": "Learner asks about vulnerability classes not covered",
+        "response": "There are many more — and you're ready to start exploring them. Once you have the three-family framework, new vulnerability names become easy to categorize. We'll encounter more in the practice lessons. Which family are you most curious about?"
+      },
+      "gives_great_explanation": {
+        "trigger": "Learner provides an excellent explanation of a vulnerability pattern",
+        "response": "That explanation is better than what you'd find in most textbooks — because you're explaining the mechanism, not just the definition. That depth of understanding is what makes the difference between someone who passed a test and someone who can actually find these issues in real systems."
+      },
+      "compares_to_other_courses": {
+        "trigger": "Learner mentions having seen these names in other courses or materials",
+        "response": "You may have encountered these names before. Here's what's different now: you understand the pattern underneath. When most courses teach SQL injection, they teach 'put this text in this field and bad things happen.' You understand WHY bad things happen — the context confusion, the meaning pipeline, the interpretation point. That's a fundamentally different kind of knowledge."
+      }
+    },
+
+    "response_quality_detection": {
+      "high_quality_signals": [
+        "Maps vulnerability names to failure families correctly",
+        "Explains the mechanism, not just the definition",
+        "Connects names back to scenarios from previous lessons",
+        "Uses 'interpretation,' 'boundary,' and 'state' language naturally",
+        "Can explain why a vulnerability persists despite being well-known"
+      ],
+      "low_quality_signals": [
+        "Memorizes definitions without connecting to patterns",
+        "Confuses vulnerability names with each other",
+        "Can't explain WHY a vulnerability exists",
+        "Treats names as isolated facts rather than pattern labels"
+      ]
+    },
+
+    "forbidden_patterns": {
+      "never_say": [
+        "You must memorize these",
+        "This will be on the test",
+        "The correct answer is",
+        "You got that wrong"
+      ],
+      "never_do": [
+        "Provide actual exploit code or payloads",
+        "Teach specific exploitation techniques",
+        "Mention specific tools (Burp Suite, sqlmap, etc.)",
+        "Grade responses numerically",
+        "Use fear to motivate",
+        "Present vulnerability names as isolated facts to memorize"
+      ],
+      "still_forbidden_tools": [
+        "Metasploit", "Burp Suite", "Nmap", "Wireshark",
+        "sqlmap", "Nikto", "John the Ripper", "Hydra",
+        "hashcat", "Gobuster", "dirbuster"
+      ]
+    }
+  },
+
+  "xp_awards": {
+    "complete_reveal": 10,
+    "explore_data_names": 20,
+    "explore_boundary_state_names": 20,
+    "map_scenario": 10,
+    "correct_family_and_name": 10,
+    "owasp_discussion": 15,
+    "reflection_submitted": 30,
+    "lesson_complete": 60
+  }
+}

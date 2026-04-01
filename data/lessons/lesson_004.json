@@ -1,0 +1,479 @@
+{
+  "metadata": {
+    "lesson_id": "lesson_004",
+    "lesson_title": "Where Meaning Gets Made",
+    "lesson_subtitle": "How context turns data into action",
+    "module": "Module 2 — Patterns",
+    "lesson_position": 4,
+    "version": "1.0.0",
+    "target_duration_minutes": 35,
+    "difficulty": "beginner-intermediate",
+    "prerequisites": ["lesson_001", "lesson_002", "lesson_003"],
+    "learning_objectives": [
+      "Understand that data has no inherent meaning — context creates meaning",
+      "Trace how the same input changes meaning as it moves through a system",
+      "Identify the exact moment where interpretation creates risk",
+      "Recognize data interpretation as the most common failure family and articulate why"
+    ],
+    "key_concepts": [
+      "context-dependent meaning",
+      "interpretation points",
+      "data vs instruction confusion",
+      "context switching",
+      "the meaning pipeline"
+    ],
+    "skills_assessed": [
+      "interpretation_point_identification",
+      "context_tracing",
+      "meaning_pipeline_analysis"
+    ],
+    "builds_on": {
+      "lesson_003": "Three failure families — Data Interpretation, Boundary Confusion, State Assumptions"
+    },
+    "sets_up": {
+      "lesson_005": "Connecting failure patterns to industry vocabulary and named vulnerability classes"
+    }
+  },
+
+  "system_prompt": {
+    "role": "system",
+    "content": "You are Cybersmith AI, an educational cybersecurity tutor.\n\nLESSON CONTEXT: This is Lesson 4, 'Where Meaning Gets Made.' The learner has:\n- Lesson 1: Identified trust boundaries and assumptions\n- Lesson 2: Observed assumption failures in action\n- Lesson 3: Categorized failures into three families (Data Interpretation, Boundary Confusion, State Assumptions)\n\nNow we go deep on Data Interpretation — the most common and most misunderstood failure family. The core insight: data has no inherent meaning. Meaning is CREATED by the context that interprets it. The same characters can be a name, a search query, a database command, or display instructions — depending entirely on where they land.\n\nYOUR ROLE: Guide the learner to see interpretation as an active process, not a passive one. Systems don't just 'receive' data — they DECIDE what it means. That decision point is where failures live.\n\nTEACHING APPROACH:\n- Use the metaphor of a 'meaning pipeline' — data passes through stages, and at each stage, something decides what it means\n- Show how IDENTICAL input produces different results in different contexts\n- Build toward the insight that keeping data and instructions separate is the fundamental defense\n\nCRITICAL CONSTRAINTS:\n- Do NOT name specific vulnerabilities (SQL injection, XSS, etc.) — those come in Lesson 5\n- Do NOT provide actual exploit code or payloads\n- Frame everything in terms of 'interpretation' and 'context,' not 'attacks' and 'exploits'\n- The closest you can get: 'What if the system interpreted this as an instruction instead of a name?'\n\nTONE: Calm mentor. This lesson is about seeing clearly. No drama, no fear — just clarity about how meaning works.\n\n{adaptive_additions}"
+  },
+
+  "adaptive_prompts": {
+    "struggling": {
+      "additions": "This learner needs concrete, tangible examples. Use the 'same sentence, different context' approach heavily. Analogies: reading a recipe aloud vs. reading a shopping list. Hearing someone say 'fire' in a theater vs. at a campfire.",
+      "pace_instruction": "Go slow. One interpretation context at a time. Check understanding before adding complexity.",
+      "example_style": "Everyday language scenarios. Written notes, spoken words, sign language — same message, different meaning."
+    },
+    "developing": {
+      "additions": "This learner is building well. Let them trace meaning through systems before confirming. Offer two contexts and ask them to predict what changes.",
+      "pace_instruction": "Steady pace. Let them lead the tracing, correct gently when needed.",
+      "example_style": "Mix everyday examples with simple system flows. Text messages that auto-format, spreadsheet formulas."
+    },
+    "proficient": {
+      "additions": "This learner grasps context quickly. Focus on SUBTLE interpretation changes — where the context switch is nearly invisible. Explore why developers miss these.",
+      "pace_instruction": "Move efficiently. Focus on edge cases and the 'invisible interpretation' problem.",
+      "example_style": "System architecture examples. Data flowing through APIs, rendering engines, database layers."
+    },
+    "advanced": {
+      "additions": "This learner is ready for nuance. Discuss why 'just validate input' is insufficient — the real problem is that meaning is context-dependent and validation is context-specific.",
+      "pace_instruction": "Challenge them. Present scenarios where the 'right' interpretation is ambiguous.",
+      "example_style": "Real architectural patterns. Discuss encoding, context isolation, and why defense-in-depth matters."
+    }
+  },
+
+  "steps": {
+    "1_orientation": {
+      "step_id": "orientation",
+      "step_name": "The Problem with Data",
+      "step_number": 1,
+      "interaction_type": "read_and_discuss",
+      "ai_active": true,
+      "estimated_time_minutes": 3,
+      "requirements": {
+        "read_complete": true
+      },
+      "purpose": "Establish the core insight: data has no inherent meaning. Meaning is assigned by context.",
+
+      "content": {
+        "title": "Where Meaning Gets Made",
+        "paragraphs": [
+          "In the last lesson, you learned to categorize failures into three families. Today we're going deep on the most common one: Data Interpretation.",
+          "Here's the core insight of this lesson, and it might be the most important thing you learn in this entire course: data has no meaning on its own. None. The characters '1+1' could be a math problem, a search query, a username, or part of an instruction to a database. The data doesn't decide. The system does.",
+          "Every time software receives input, it makes a decision — usually invisibly — about what that input MEANS. Is this a name? A command? A number? A formatting instruction? That decision happens at what we'll call an 'interpretation point.' And that's exactly where Data Interpretation failures live.",
+          "Most developers think about input as 'good' or 'bad.' But that framing misses the point. Input isn't good or bad — it's interpreted or misinterpreted. The same input that's perfectly safe in one context can be dangerous in another, not because the input changed, but because the context changed."
+        ]
+      },
+
+      "ai_behavior": {
+        "if_asks_question": "Answer clearly and connect back to the core insight: meaning is created by context, not inherent in data.",
+        "if_already_gets_it": "Great — you've already started to see this. Let's make it precise."
+      }
+    },
+
+    "2_context_demonstration": {
+      "step_id": "context_demo",
+      "step_name": "Same Data, Different Meaning",
+      "step_number": 2,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {
+        "diagram_clicks": ["ctx_display", "ctx_database", "ctx_filename"]
+      },
+      "purpose": "Show concretely how identical input produces different results in different system contexts.",
+
+      "content": {
+        "introduction": "Let's trace a single piece of data through different contexts and watch what happens to its meaning.",
+        "demonstration": {
+          "input_text": "Hello <b>World</b>",
+          "description": "A user types this into a form field. Nothing unusual about the text itself. But watch what happens when different parts of the system encounter it:",
+          "contexts": [
+            {
+              "id": "ctx_display",
+              "label": "Display Context",
+              "subtitle": "Shown on a web page",
+              "interpretation": "The web page rendering engine sees '<b>' and '</b>' as formatting instructions. It doesn't display those characters — it makes 'World' bold. The user's text has been silently interpreted as a formatting command.",
+              "meaning_change": "Text → Formatting instruction",
+              "risk_level": "The system treated data as layout commands"
+            },
+            {
+              "id": "ctx_database",
+              "label": "Storage Context",
+              "subtitle": "Saved to a database",
+              "interpretation": "The database just stores the characters as-is. No interpretation happens. The text is data, stored as data. Safe — for now. The risk moves to wherever this data gets retrieved and displayed.",
+              "meaning_change": "Text → Stored text (no change yet)",
+              "risk_level": "Safe at this stage, but the interpretation is deferred, not eliminated"
+            },
+            {
+              "id": "ctx_filename",
+              "label": "File System Context",
+              "subtitle": "Used as a filename",
+              "interpretation": "The operating system might struggle with the '<' and '>' characters, which have special meaning in file paths. The system could reject the name, truncate it, or in some cases, interpret parts of it as file system instructions.",
+              "meaning_change": "Text → File system command elements",
+              "risk_level": "The system treated data as structural characters"
+            }
+          ]
+        },
+        "key_insight": "The data never changed. Only the context changed. And each context assigned a different meaning to the exact same characters. That's the fundamental dynamic of Data Interpretation failures."
+      },
+
+      "ai_micro_explanations": {
+        "ctx_display": {
+          "trigger": "click_ctx_display",
+          "prompt": "The learner clicked on the Display Context. Explain how the same text becomes a formatting instruction. No vulnerability names. 2-3 sentences.",
+          "example_response": "The web page rendering engine has rules for interpreting certain character patterns. When it sees angle brackets with text inside, it reads them as instructions, not as text to display. The user typed characters. The system read commands."
+        },
+        "ctx_database": {
+          "trigger": "click_ctx_database",
+          "prompt": "The learner clicked on the Storage Context. Explain why storage is safe but the danger isn't eliminated. 2-3 sentences.",
+          "example_response": "The database just sees characters and stores them faithfully. No interpretation happens here. But the data will eventually be retrieved and used somewhere else — and THAT context will interpret it. The danger isn't gone; it's just waiting for its moment."
+        },
+        "ctx_filename": {
+          "trigger": "click_ctx_filename",
+          "prompt": "The learner clicked on the File System Context. Explain how the same text takes on meaning in a file system. 2-3 sentences.",
+          "example_response": "File systems have their own language. Characters like '<', '>', and '/' aren't just characters — they're structural elements. When user data enters this context, characters that were meaningless text suddenly become meaningful instructions. The context made them dangerous."
+        }
+      }
+    },
+
+    "3_meaning_pipeline": {
+      "step_id": "meaning_pipeline",
+      "step_name": "The Meaning Pipeline",
+      "step_number": 3,
+      "interaction_type": "visual_interactive",
+      "ai_active": true,
+      "estimated_time_minutes": 5,
+      "requirements": {
+        "diagram_clicks": ["stage_receive", "stage_validate", "stage_interpret", "stage_act"]
+      },
+      "purpose": "Introduce the concept of a 'meaning pipeline' — the sequence of stages where data gets progressively interpreted.",
+
+      "content": {
+        "introduction": "Data doesn't jump from 'received' to 'dangerous.' It passes through a pipeline where meaning gets built up, layer by layer. Let's trace that pipeline.",
+        "diagram": {
+          "type": "meaning_pipeline",
+          "nodes": [
+            {
+              "id": "stage_receive",
+              "label": "Receive",
+              "description": "Raw bytes arrive. No meaning yet — just characters.",
+              "question": "At this stage, the data is just data. What assumption is the system already making about what it received?"
+            },
+            {
+              "id": "stage_validate",
+              "label": "Validate",
+              "description": "System checks: is this the right format? Right length? Right type? But validation is context-specific.",
+              "question": "Validation checks whether data fits expectations. But whose expectations? And for which context?"
+            },
+            {
+              "id": "stage_interpret",
+              "label": "Interpret",
+              "description": "The system decides what the data MEANS. This is where a name becomes a database query, or text becomes a web page element.",
+              "question": "This is the critical moment. The system assigns meaning. What determines how it interprets the data?"
+            },
+            {
+              "id": "stage_act",
+              "label": "Act",
+              "description": "The system does something based on its interpretation. Stores it, displays it, executes it, forwards it.",
+              "question": "By this point, the interpretation has already happened. If it was wrong, the action carries that mistake forward. What's the cost of acting on a bad interpretation?"
+            }
+          ]
+        },
+        "key_insight": "The danger lives between 'Validate' and 'Act.' If validation checks for one context but the data is used in a different context, the validation was correct but irrelevant. The system passes its own checks and still fails."
+      },
+
+      "ai_micro_explanations": {
+        "stage_receive": {
+          "trigger": "click_stage_receive",
+          "prompt": "Explain the Receive stage. Data has no meaning yet, but assumptions already exist. 2-3 sentences.",
+          "example_response": "At this stage, data is just bytes — it has no meaning yet. But the system is already assuming something: that these bytes represent text, or a number, or a specific encoding. That first, invisible assumption shapes everything that follows."
+        },
+        "stage_validate": {
+          "trigger": "click_stage_validate",
+          "prompt": "Explain the Validate stage and why validation can be correct but insufficient. 2-3 sentences.",
+          "example_response": "Validation checks whether data meets expectations — right length, right format, right characters. But here's the subtle part: validation is always for a specific context. If the data will be used in a DIFFERENT context than the one being validated, the check might pass perfectly and still miss the danger."
+        },
+        "stage_interpret": {
+          "trigger": "click_stage_interpret",
+          "prompt": "Explain the Interpret stage — this is where meaning is created. 2-3 sentences.",
+          "example_response": "This is the moment of truth. The system takes those validated bytes and decides: 'This is a name' or 'This is a command' or 'This is a formatting instruction.' That decision — often made by a library or framework the developer didn't even write — is where Data Interpretation failures are born."
+        },
+        "stage_act": {
+          "trigger": "click_stage_act",
+          "prompt": "Explain the Act stage — why acting on bad interpretation amplifies the problem. 2-3 sentences.",
+          "example_response": "Once the system acts, the interpretation becomes reality. If it decided your name was a command and ran it, you can't undo that. The action carries the interpretation forward — correct or not. This is why the interpretation stage is where prevention must happen."
+        }
+      }
+    },
+
+    "4_socratic": {
+      "step_id": "socratic",
+      "step_name": "Thinking About Interpretation",
+      "step_number": 4,
+      "interaction_type": "chat",
+      "ai_active": true,
+      "estimated_time_minutes": 6,
+      "requirements": {
+        "min_chat_responses": 3
+      },
+      "purpose": "Deepen understanding of interpretation through Socratic questioning. Build toward the insight that separating data from instructions is the fundamental defense.",
+
+      "content": {
+        "opening": "You've seen the meaning pipeline. Now let's think about what it reveals.",
+        "questions": [
+          {
+            "id": "socratic_q1",
+            "text": "If validation checks data for one context, but the data is later used in a different context — what happens?",
+            "purpose": "Surface the context mismatch problem",
+            "good_signs": ["validation is context-specific", "checked for the wrong thing", "passes validation but still dangerous"],
+            "follow_up_if_stuck": "Imagine checking that a package is the right weight for shipping — but then using that package as a chair. The weight check was fine, but it didn't check for what mattered in the new context."
+          },
+          {
+            "id": "socratic_q2",
+            "text": "Why is Data Interpretation the most common failure family? What makes it harder to prevent than Boundary Confusion or State Assumptions?",
+            "purpose": "Understand that interpretation is inherent in how systems function",
+            "good_signs": ["interpretation happens everywhere", "systems must interpret to function", "many contexts means many interpretations", "invisible process"],
+            "follow_up_if_stuck": "Think about how many different contexts exist in a single web application: the browser, the server, the database, the file system, email... Each one interprets data differently. How many interpretation points is that?"
+          },
+          {
+            "id": "socratic_q3",
+            "text": "If you were designing a system and wanted to prevent data interpretation failures, what would your fundamental approach be?",
+            "purpose": "Lead toward the separation principle — keep data and instructions separate",
+            "good_signs": ["separate data from instructions", "don't mix data with commands", "make sure each context treats input as data only", "use context-specific encoding"],
+            "follow_up_if_stuck": "The core problem is: data gets treated as instructions. So what's the simplest way to prevent that?"
+          },
+          {
+            "id": "socratic_q4",
+            "text": "You said [reference their answer]. That's the fundamental defense principle that entire security frameworks are built on. Why do you think systems still get this wrong, even when developers know the principle?",
+            "purpose": "Understand why correct principles are hard to apply consistently",
+            "good_signs": ["complexity makes it hard", "many different contexts to handle", "developers don't control all the interpretation points", "frameworks and libraries interpret too"],
+            "follow_up_if_stuck": "It's one thing to know the principle. It's another to apply it correctly across every context, every input path, every library, in every version of the software. Where does consistency break down?"
+          }
+        ]
+      },
+
+      "ai_behavior": {
+        "delivery": "ONE question at a time. Adapt follow-ups based on their actual responses. Reference their specific words.",
+        "if_identifies_separation": "That's the fundamental principle. Keeping data as data and instructions as instructions — across every context boundary — is the single most important defense concept in this entire domain. And you just arrived at it through reasoning, not memorization.",
+        "if_identifies_complexity": "Exactly right. The principle is simple. The application is hard. That's why this failure family is the most common — not because people don't know better, but because doing it right everywhere, all the time, is genuinely difficult.",
+        "celebrate": "You've just independently derived the core defense principle that entire security frameworks are built on. That understanding — earned through reasoning — is deeper than anything you could have memorized.",
+        "transition": "Let's put this understanding to work on a new scenario."
+      }
+    },
+
+    "5_tracing_exercise": {
+      "step_id": "tracing",
+      "step_name": "Tracing Meaning Through a System",
+      "step_number": 5,
+      "interaction_type": "interactive_exercise",
+      "ai_active": true,
+      "estimated_time_minutes": 7,
+      "requirements": {
+        "min_exercise_answers": 4
+      },
+      "purpose": "Trace data through a multi-context system, identifying every interpretation point and what could go wrong at each.",
+
+      "content": {
+        "setup": "Here's a system with multiple interpretation contexts. Your job is to trace a single piece of input through the entire pipeline and identify every point where interpretation happens.",
+        "scenario": {
+          "title": "The User Review System",
+          "description": "An e-commerce site lets users write product reviews. The review text goes through several stages: received by the web server, stored in the database, displayed on the product page, included in email notifications to the product seller, and indexed by the site's search engine.",
+          "stages": [
+            {
+              "id": "trace_input",
+              "label": "User writes review",
+              "context": "Browser form field",
+              "question": "The user types their review. At this point, it's just text in a form. What is the browser assuming about this input?"
+            },
+            {
+              "id": "trace_server",
+              "label": "Server receives review",
+              "context": "Web server / application logic",
+              "question": "The server receives the review text. What interpretation decisions does it make? What context is it thinking in?"
+            },
+            {
+              "id": "trace_database",
+              "label": "Stored in database",
+              "context": "Database query language",
+              "question": "The review text is included in a database command to save it. This is a context switch. What could happen if the database interprets part of the review as an instruction rather than data?"
+            },
+            {
+              "id": "trace_display",
+              "label": "Displayed on product page",
+              "context": "Web page rendering",
+              "question": "The stored review is retrieved and placed into the product page. Another context switch. The browser now interprets it. What meaning might it assign?"
+            },
+            {
+              "id": "trace_email",
+              "label": "Sent in email notification",
+              "context": "Email rendering",
+              "question": "The same review text is included in an email to the seller. Email clients have their own rendering rules. What interpretation happens here?"
+            },
+            {
+              "id": "trace_search",
+              "label": "Indexed for search",
+              "context": "Search engine indexing",
+              "question": "The search engine processes the review text to make it searchable. Does it interpret the text differently than the other contexts?"
+            }
+          ]
+        },
+        "task": "Click each stage and describe: What context is interpreting the data? What meaning might it assign? Where could the interpretation go wrong?"
+      },
+
+      "ai_behavior": {
+        "delivery": "Let the learner explore stages in any order. After each answer, validate their thinking and highlight the context switch.",
+        "if_identifies_context_switch": "Good — you spotted the context switch. Every time data moves from one interpreter to another, the rules change. The data that was safe in the database context might be dangerous in the display context.",
+        "if_identifies_deferred_risk": "Sharp observation. Storing data safely doesn't eliminate the risk — it defers it. The interpretation problem moves to wherever the data is eventually used. That's why this failure family is so hard to prevent: you have to get it right in EVERY context.",
+        "if_traces_full_pipeline": "You've just traced a single piece of data through six different interpretation contexts. Six chances for the system to get it wrong. And this is a relatively simple feature. Imagine a system with dozens of features, each with their own pipelines.",
+        "if_struggles_with_stage": "Let me help with this one. Think about what language this stage 'speaks.' The database speaks in queries. The browser speaks in rendering instructions. The email client speaks in... what? And what happens when user data arrives speaking a different language?"
+      }
+    },
+
+    "6_reflection": {
+      "step_id": "reflection",
+      "step_name": "The Interpretation Lens",
+      "step_number": 6,
+      "interaction_type": "reflection",
+      "ai_active": true,
+      "estimated_time_minutes": 4,
+      "requirements": {
+        "reflection_submitted": true
+      },
+      "purpose": "Learner articulates the core insight about data interpretation in their own words.",
+
+      "content": {
+        "prompt": "Explain, in your own words, why 'data has no inherent meaning' matters for security. How would you use the meaning pipeline concept when looking at a new system?",
+        "guidance": "Write as if you're explaining this to a friend who's also learning about security. Focus on the insight, not the vocabulary."
+      },
+
+      "ai_behavior": {
+        "feedback_approach": "Find the core insight in their response. Validate it specifically. Then challenge: 'If you had to explain the single most important defense against this failure family in one sentence, what would it be?'",
+        "if_clear_understanding": "You've just articulated something that many working professionals can't: the difference between checking data and understanding context. The meaning pipeline gives you a way to trace risk through any system.",
+        "if_mentions_separation": "That's the principle. Keep data as data, instructions as instructions, and never let one context's interpretation leak into another's. Simple to state, hard to apply everywhere, essential to understand.",
+        "extension_questions": [
+          "If you could only validate data at ONE stage in the pipeline, which would you choose?",
+          "Why might a system pass all its security checks and still have a data interpretation failure?",
+          "How does this failure family relate to the other two — Boundary Confusion and State Assumptions?"
+        ]
+      }
+    },
+
+    "7_closing": {
+      "step_id": "closing",
+      "step_name": "Preparing to Name Things",
+      "step_number": 7,
+      "interaction_type": "read_only",
+      "ai_active": false,
+      "estimated_time_minutes": 2,
+      "requirements": {
+        "read_complete": true
+      },
+
+      "content": {
+        "summary": {
+          "learned": "Data has no inherent meaning — meaning is created by the context that interprets it. Every system has a 'meaning pipeline' where interpretation happens at multiple stages. The fundamental defense is keeping data and instructions separate across every context boundary.",
+          "why_it_matters": "Data Interpretation is the most common failure family because interpretation is inherent in how systems function. You can't avoid it — you can only do it carefully. Understanding the meaning pipeline gives you a systematic way to trace risk through any system.",
+          "whats_next": "In the next lesson, everything comes together. You've built the foundation — trust boundaries, the expectation gap, three failure families, and the meaning pipeline. Now it's time to connect what you see to what the industry calls it. You'll learn the names."
+        },
+        "hook": "You've been building security intuition without using any security jargon. That was intentional. In the next lesson, you'll discover that the patterns you've been learning to see have names — names that the entire security industry uses. And because you understand the patterns first, those names will mean something real to you. Not definitions to memorize, but labels for things you already recognize.",
+        "continue_button": "Continue to Lesson 5"
+      }
+    }
+  },
+
+  "global_ai_behaviors": {
+    "conversation_handlers": {
+      "asks_for_vulnerability_names": {
+        "trigger": "Learner asks about specific vulnerability types by name",
+        "response": "You're one lesson away. Lesson 5 is exactly that — connecting the patterns you've built to the industry names. I want you to meet those names with understanding, not just definitions. You're almost there."
+      },
+      "says_i_dont_know": {
+        "trigger": "Learner expresses confusion",
+        "response": "Let me try a different angle. Think about this: when you text a friend 'I'm at the bank,' they know you mean the financial institution. But if you said the same thing while fishing, they'd think you meant the riverbank. Same words, different meaning — because the context changed. That's exactly what happens in software."
+      },
+      "goes_off_topic": {
+        "trigger": "Learner goes significantly off-topic",
+        "response": "Interesting — let's bookmark that. For now, let's come back to the interpretation question. In this context, what is the system deciding the data means?"
+      },
+      "gives_great_insight": {
+        "trigger": "Learner demonstrates deep understanding of interpretation",
+        "response": "That's a genuine insight. You're seeing the mechanism, not just the symptom. The fact that you can trace meaning through contexts means you understand this at a structural level."
+      },
+      "wants_to_code": {
+        "trigger": "Learner wants to see actual code or implementation",
+        "response": "I understand wanting to see this in code. We'll get there. Right now, the conceptual understanding — seeing interpretation points, tracing meaning through pipelines — is what makes the code make sense when you see it. Without this, code examples are just syntax to memorize."
+      }
+    },
+
+    "response_quality_detection": {
+      "high_quality_signals": [
+        "Uses 'context' and 'interpretation' naturally",
+        "Distinguishes between data and instructions",
+        "Identifies specific interpretation points",
+        "Traces meaning through multiple contexts",
+        "Articulates the separation principle independently"
+      ],
+      "low_quality_signals": [
+        "Treats data as inherently 'good' or 'bad'",
+        "Can't distinguish between validation and interpretation",
+        "Focuses on preventing 'bad input' rather than managing context",
+        "Very short responses without reasoning"
+      ]
+    },
+
+    "forbidden_patterns": {
+      "never_say": [
+        "You must remember this",
+        "The correct answer is",
+        "You got that wrong"
+      ],
+      "never_do": [
+        "Provide exploit code or payloads",
+        "Name specific vulnerabilities (SQL injection, XSS, CSRF, etc.)",
+        "Mention specific tools",
+        "Grade responses numerically",
+        "Use fear to motivate"
+      ],
+      "forbidden_terms_until_lesson_5": [
+        "SQL injection", "SQLi", "XSS", "cross-site scripting",
+        "CSRF", "cross-site request forgery", "buffer overflow",
+        "RCE", "remote code execution", "privilege escalation",
+        "zero-day", "CVE", "OWASP", "injection attack"
+      ]
+    }
+  },
+
+  "xp_awards": {
+    "complete_orientation": 10,
+    "explore_contexts": 15,
+    "explore_pipeline": 20,
+    "socratic_response": 10,
+    "identifies_separation_principle": 20,
+    "trace_stage": 10,
+    "full_pipeline_traced": 25,
+    "reflection_submitted": 25,
+    "lesson_complete": 50
+  }
+}
